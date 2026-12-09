@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pão & Arte B2B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#D97706" />
+  <meta name="description" content="Sistema B2B intuitivo para pedidos recorrentes e gestão completa de panificação artesanal." />
+
+  <title>Pão & Arte B2B — Pedidos & Administração</title>
+
+  <!-- Ícone Apple Touch (SVG em Data URI) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D97706'/%3E%3Cpath d='M120 295c0-66 61-120 136-120s136 54 136 120c0 24-18 42-42 42H162c-24 0-42-18-42-42z' fill='%23FFFBEB'/%3E%3Cpath d='M195 205l25 35M256 190v42M317 205l-25 35' stroke='%23D97706' stroke-width='16' stroke-linecap='round'/%3E%3Crect x='136' y='355' width='240' height='24' rx='12' fill='%23FDE68A'/%3E%3C/svg%3E" />
+
+  <!-- Manifesto PWA Embutido via Data URI para Instalação em Tela Cheia -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"P%C3%A3o%20%26%20Arte%20B2B","short_name":"P%C3%A3o%20%26%20Arte","description":"Pedidos%20B2B%20e%20Gest%C3%A3o%20para%20Panificadora","start_url":".","display":"standalone","background_color":"%23FAF7F2","theme_color":"%23D97706","orientation":"portrait-primary","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%23D97706%27/%3E%3Cpath d=%27M120 295c0-66 61-120 136-120s136 54 136 120c0 24-18 42-42 42H162c-24 0-42-18-42-42z%27 fill=%27%23FFFBEB%27/%3E%3Cpath d=%27M195 205l25 35M256 190v42M317 205l-25 35%27 stroke=%27%23D97706%27 stroke-width=%2716%27 stroke-linecap=%27round%27/%3E%3Crect x=%27136%27 y=%27355%27 width=%27240%27 height=%2724%27 rx=%2712%27 fill=%27%23FDE68A%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}' />
+
+  <!-- Tipografia Moderna & Acolhedora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            coffee: {
+              900: '#3E2723',
+              800: '#4E342E',
+              700: '#5D4037',
+              600: '#6D4C41',
+              400: '#8D6E63',
+              200: '#D7CCC8',
+              100: '#EFEBE9',
+            },
+            amber: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+          },
+          boxShadow: {
+            'glide': '0 4px 20px -2px rgba(62, 39, 35, 0.06), 0 2px 6px -1px rgba(62, 39, 35, 0.04)',
+            'glide-lg': '0 10px 30px -5px rgba(62, 39, 35, 0.14), 0 4px 10px -2px rgba(62, 39, 35, 0.06)',
+            'bottom-bar': '0 -4px 20px rgba(62, 39, 35, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Reset & Comportamento Nativo */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #FAF7F2;
+      color: #3E2723;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+    }
+
+    /* Remove setas padrão do input number para visual limpo */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Animações suaves estilo app nativo */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes whatsappPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42); }
+      50% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.62); }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-modal {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .whatsapp-fab {
+      animation: whatsappPulse 2.8s infinite ease-in-out;
+      bottom: calc(env(safe-area-inset-bottom, 8px) + 78px);
+    }
+
+    /* Safe area para dispositivos móveis com barra inferior */
+    .pb-safe {
+      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 104px);
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: env(safe-area-inset-bottom, 8px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Estilos específicos para Impressão (Relatório da Padaria) */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        break-inside: avoid;
+        margin-bottom: 12px !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 11px !important;
+      }
+      th, td {
+        border: 1px solid #D1D5DB !important;
+        padding: 6px 8px !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-coffee-900">
+
+  <!-- Container Principal do Aplicativo -->
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Container Global de Notificações Toast -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none no-print"></div>
+
+  <!-- Modal Global de Confirmação / Edição -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center bg-coffee-900/50 backdrop-blur-xs p-4 no-print overflow-y-auto"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * PÃO & ARTE B2B — APLICAÇÃO WEB PROGRESSIVA (PWA) SINGLE-FILE
+     * ============================================================================
+     * Funcionalidades integradas:
+     * - Autenticação Cliente / Admin com botão de Ver e Bloquear senha.
+     * - Área do Cliente: Novo Pedido (catálogo dinâmico, modalidade, pagamento
+     *   Pix/Dinheiro/Cartão, endereço condicional) + Histórico + Botão Flutuante
+     *   do WhatsApp conectado ao número configurado pelo Administrador.
+     * - Área Administrativa (3 abas):
+     *   1) Pedidos & Fornada: KPIs, Resumo da Fornada, Filtros Combinados,
+     *      Controle Interativo de Status do Pagamento ('Pendente' / 'Pago'),
+     *      Exportação CSV (Excel) e Impressão.
+     *   2) Clientes B2B: Cadastro, edição, busca e métricas por parceiro.
+     *   3) Catálogo & Config: Configuração do WhatsApp de atendimento, preço
+     *      unitário, chave Pix e ativação/pausa de produtos e tamanhos.
+     */
+
+    // Chaves de Persistência
+    const STORAGE_KEYS = {
+      USERS: 'pao_arte_b2b_users_v3',
+      ORDERS: 'pao_arte_b2b_orders_v3',
+      SETTINGS: 'pao_arte_b2b_settings_v3',
+      SESSION: 'pao_arte_b2b_session_v3',
+    };
+
+    // Opções de Forma de Pagamento
+    const PAYMENT_METHODS = [
+      { id: 'Pix', label: 'Pix', emoji: '💠', desc: 'Instantâneo' },
+      { id: 'Dinheiro', label: 'Dinheiro', emoji: '💵', desc: 'Na entrega/retirada' },
+      { id: 'Cartão', label: 'Cartão', emoji: '💳', desc: 'Débito ou Crédito' }
+    ];
+
+    // Status de Pagamento dos Pedidos
+    const PAYMENT_STATUSES = [
+      {
+        id: 'pending',
+        label: 'Pendente',
+        badge: 'bg-amber-100 text-amber-900 border-amber-300',
+        btnActive: 'bg-amber-500 text-white border-amber-600 shadow-2xs',
+        dot: 'bg-amber-500'
+      },
+      {
+        id: 'paid',
+        label: 'Pago',
+        badge: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        btnActive: 'bg-emerald-600 text-white border-emerald-700 shadow-2xs',
+        dot: 'bg-emerald-600'
+      }
+    ];
+
+    // Configurações Padrão da Panificadora (Editáveis pelo Admin)
+    const DEFAULT_SETTINGS = {
+      bakeryName: 'Panificadora Pão & Arte',
+      unitPrice: 1.50,
+      pixKey: 'financeiro@paoearte.com.br',
+      whatsappNumber: '5515999990001',
+      catalog: [
+        {
+          id: 'bisnaga',
+          name: 'Pão Bisnaga',
+          subtitle: 'Casca dourada e miolo macio artesanal',
+          active: true,
+          sizes: [
+            { size: 4, label: 'Tamanho 4', desc: 'Mini / Lanche rápido', active: true },
+            { size: 6, label: 'Tamanho 6', desc: 'Médio / Padrão', active: true },
+            { size: 8, label: 'Tamanho 8', desc: 'Grande / Especial', active: true },
+          ]
+        },
+        {
+          id: 'hamburguer',
+          name: 'Pão de Hambúrguer',
+          subtitle: 'Selo brilhante, fofo e resistente ao molho',
+          active: true,
+          sizes: [
+            { size: 4, label: 'Tamanho 4', desc: 'Mini / Slider', active: true },
+            { size: 6, label: 'Tamanho 6', desc: 'Médio / Clássico', active: true },
+            { size: 8, label: 'Tamanho 8', desc: 'Grande / Gourmet', active: true },
+          ]
+        }
+      ]
+    };
+
+    // Estado Global da Aplicação
+    const state = {
+      currentUser: null,
+      authMode: 'login', // 'login' | 'register'
+      loginPortalHint: 'client', // 'client' | 'admin'
+      showPassword: false,
+      clientTab: 'new-order', // 'new-order' | 'my-orders'
+      adminTab: 'orders', // 'orders' | 'clients' | 'catalog'
+      clientSearchQuery: '',
+      // Carrinho atual do cliente: chave `${productId}_${size}` -> quantidade
+      cart: {
+        'bisnaga_4': 0,
+        'bisnaga_6': 0,
+        'bisnaga_8': 0,
+        'hamburguer_4': 0,
+        'hamburguer_6': 0,
+        'hamburguer_8': 0,
+      },
+      orderForm: {
+        deliveryMethod: 'delivery', // 'delivery' | 'pickup'
+        paymentMethod: 'Pix', // 'Pix' | 'Dinheiro' | 'Cartão'
+        companyName: '',
+        contactName: '',
+        address: '',
+        isEditingAddress: false,
+        saveAddressToProfile: true,
+      },
+      // Filtros do Administrador
+      adminFilters: {
+        period: 'all', // 'all' | 'today' | 'week' | 'month' | 'year'
+        specificDate: '', // 'YYYY-MM-DD'
+        company: 'all',
+        deliveryMethod: 'all', // 'all' | 'delivery' | 'pickup'
+        paymentMethod: 'all', // 'all' | 'Pix' | 'Dinheiro' | 'Cartão'
+        paymentStatus: 'all', // 'all' | 'pending' | 'paid'
+      }
+    };
+
+    // ============================================================================
+    // UTILITÁRIOS DE FORMATAÇÃO, WHATSAPP E DATAS
+    // ============================================================================
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }).format(Number(value) || 0);
+    }
+
+    function formatDateTime(isoString) {
+      try {
+        const date = new Date(isoString);
+        return new Intl.DateTimeFormat('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(date);
+      } catch (e) {
+        return isoString;
+      }
+    }
+
+    function toLocalDateInputString(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalizeWhatsAppDigits(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      // Se o usuário digitou apenas DDD + número (10 ou 11 dígitos), prefixa 55 (Brasil)
+      if (digits.length === 10 || digits.length === 11) {
+        return '55' + digits;
+      }
+      return digits;
+    }
+
+    function formatPhoneDisplay(rawPhone) {
+      const digits = normalizeWhatsAppDigits(rawPhone);
+      if (!digits) return 'Não configurado';
+      if (digits.startsWith('55') && digits.length === 13) {
+        return `+55 (${digits.slice(2, 4)}) ${digits.slice(4, 9)}-${digits.slice(9)}`;
+      }
+      if (digits.startsWith('55') && digits.length === 12) {
+        return `+55 (${digits.slice(2, 4)}) ${digits.slice(4, 8)}-${digits.slice(8)}`;
+      }
+      return `+${digits}`;
+    }
+
+    function buildClientWhatsAppUrl() {
+      const settings = getSettings();
+      const digits = normalizeWhatsAppDigits(settings.whatsappNumber);
+      if (!digits) return '';
+
+      const company = (state.orderForm.companyName || (state.currentUser && state.currentUser.companyName) || '').trim();
+      const person = (state.orderForm.contactName || (state.currentUser && state.currentUser.name) || '').trim();
+      const identifier = company ? `${company}${person ? ` (${person})` : ''}` : person;
+
+      const message = identifier
+        ? `Olá! Aqui é da empresa *${identifier}*. Gostaria de falar sobre um pedido B2B na ${settings.bakeryName}.`
+        : `Olá! Gostaria de falar sobre um pedido B2B na ${settings.bakeryName}.`;
+
+      return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    }
+
+    function getPaymentMethodBadgeHTML(method) {
+      const payment = method || 'Pix';
+      const styles = {
+        'Pix': 'bg-teal-100 text-teal-900 border-teal-200',
+        'Dinheiro': 'bg-lime-100 text-lime-900 border-lime-200',
+        'Cartão': 'bg-indigo-100 text-indigo-900 border-indigo-200'
+      };
+      const icons = {
+        'Pix': '💠',
+        'Dinheiro': '💵',
+        'Cartão': '💳'
+      };
+      const badgeClass = styles[payment] || 'bg-coffee-100 text-coffee-900 border-coffee-200';
+      const icon = icons[payment] || '💰';
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${badgeClass}">${icon} ${escapeHTML(payment)}</span>`;
+    }
+
+    function getPaymentStatusInfo(statusId) {
+      return statusId === 'paid' ? PAYMENT_STATUSES[1] : PAYMENT_STATUSES[0];
+    }
+
+    function getPaymentStatusBadgeHTML(statusId) {
+      const info = getPaymentStatusInfo(statusId);
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${info.badge}">
+          <span class="w-1.5 h-1.5 rounded-full ${info.dot}"></span>
+          ${escapeHTML(info.label)}
+        </span>
+      `;
+    }
+
+    // ============================================================================
+    // PERSISTÊNCIA, CONFIGURAÇÕES E DADOS INICIAIS (SEED)
+    // ============================================================================
+
+    function getSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS));
+        if (saved && typeof saved.unitPrice === 'number' && Array.isArray(saved.catalog)) {
+          return {
+            ...DEFAULT_SETTINGS,
+            ...saved
+          };
+        }
+      } catch (e) {
+        console.error('Erro ao ler settings:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    }
+
+    function saveSettings(settings) {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    }
+
+    function initStorage() {
+      try {
+        if (!localStorage.getItem(STORAGE_KEYS.SETTINGS)) {
+          saveSettings(DEFAULT_SETTINGS);
+        }
+
+        let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+        let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS));
+
+        if (!users || !Array.isArray(users) || users.length === 0) {
+          users = [
+            {
+              id: 'usr-admin-01',
+              role: 'admin',
+              email: 'admin@padaria.com',
+              password: '123456',
+              name: 'Mestre Padeiro (Admin)',
+              companyName: 'Panificadora Pão & Arte',
+              phone: '(15) 99999-0001',
+              address: 'Av. Central da Padaria, 100'
+            },
+            {
+              id: 'usr-client-01',
+              role: 'client',
+              email: 'cliente@hamburgueria.com',
+              password: '123456',
+              name: 'Carlos Silva',
+              companyName: 'Burger Artesanal Ltda',
+              phone: '(15) 98888-1122',
+              address: 'Rua das Flores, 420 - Centro'
+            },
+            {
+              id: 'usr-client-02',
+              role: 'client',
+              email: 'contato@lanchesbomsabor.com',
+              password: '123456',
+              name: 'Mariana Souza',
+              companyName: 'Lanchonete Bom Sabor',
+              phone: '(15) 97777-3344',
+              address: 'Av. Getúlio Vargas, 890 - Jardim Paulista'
+            }
+          ];
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+        }
+
+        if (!orders || !Array.isArray(orders) || orders.length === 0) {
+          const now = new Date();
+          const unitPrice = getSettings().unitPrice;
+
+          const todayDate = new Date(now);
+          todayDate.setHours(9, 15, 0, 0);
+
+          const todayMorning2 = new Date(now);
+          todayMorning2.setHours(10, 30, 0, 0);
+
+          const weekDate = new Date(now);
+          weekDate.setDate(now.getDate() - 2);
+          weekDate.setHours(14, 40, 0, 0);
+
+          const monthDate = new Date(now);
+          monthDate.setDate(Math.max(1, now.getDate() - 8));
+          monthDate.setHours(8, 30, 0, 0);
+
+          orders = [
+            {
+              id: 'PED-1004',
+              userId: 'usr-client-02',
+              companyName: 'Lanchonete Bom Sabor',
+              contactName: 'Mariana Souza',
+              deliveryMethod: 'delivery',
+              paymentMethod: 'Pix',
+              paymentStatus: 'pending',
+              address: 'Av. Getúlio Vargas, 890 - Jardim Paulista',
+              items: [
+                { productId: 'bisnaga', productName: 'Pão Bisnaga', size: 6, quantity: 40, unitPrice },
+                { productId: 'hamburguer', productName: 'Pão de Hambúrguer', size: 6, quantity: 20, unitPrice }
+              ],
+              totalUnits: 60,
+              totalAmount: 60 * unitPrice,
+              createdAt: todayMorning2.toISOString()
+            },
+            {
+              id: 'PED-1003',
+              userId: 'usr-client-01',
+              companyName: 'Burger Artesanal Ltda',
+              contactName: 'Carlos Silva',
+              deliveryMethod: 'delivery',
+              paymentMethod: 'Pix',
+              paymentStatus: 'paid',
+              address: 'Rua das Flores, 420 - Centro',
+              items: [
+                { productId: 'hamburguer', productName: 'Pão de Hambúrguer', size: 6, quantity: 30, unitPrice },
+                { productId: 'bisnaga', productName: 'Pão Bisnaga', size: 6, quantity: 10, unitPrice }
+              ],
+              totalUnits: 40,
+              totalAmount: 40 * unitPrice,
+              createdAt: todayDate.toISOString()
+            },
+            {
+              id: 'PED-1002',
+              userId: 'usr-client-01',
+              companyName: 'Burger Artesanal Ltda',
+              contactName: 'Carlos Silva',
+              deliveryMethod: 'pickup',
+              paymentMethod: 'Cartão',
+              paymentStatus: 'paid',
+              address: '',
+              items: [
+                { productId: 'hamburguer', productName: 'Pão de Hambúrguer', size: 8, quantity: 24, unitPrice }
+              ],
+              totalUnits: 24,
+              totalAmount: 24 * unitPrice,
+              createdAt: weekDate.toISOString()
+            },
+            {
+              id: 'PED-1001',
+              userId: 'usr-client-01',
+              companyName: 'Burger Artesanal Ltda',
+              contactName: 'Carlos Silva',
+              deliveryMethod: 'delivery',
+              paymentMethod: 'Dinheiro',
+              paymentStatus: 'pending',
+              address: 'Rua das Flores, 420 - Centro',
+              items: [
+                { productId: 'bisnaga', productName: 'Pão Bisnaga', size: 4, quantity: 20, unitPrice },
+                { productId: 'hamburguer', productName: 'Pão de Hambúrguer', size: 6, quantity: 20, unitPrice }
+              ],
+              totalUnits: 40,
+              totalAmount: 40 * unitPrice,
+              createdAt: monthDate.toISOString()
+            }
+          ];
+          localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+        }
+
+        // Restaura sessão ativa se existir
+        const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION));
+        if (savedSession && savedSession.id) {
+          const freshUser = users.find(u => u.id === savedSession.id);
+          if (freshUser) {
+            state.currentUser = freshUser;
+            prefillClientOrderForm();
+          }
+        }
+      } catch (err) {
+        console.error('Erro ao inicializar localStorage:', err);
+      }
+    }
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    }
+
+    function getOrders() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+        return list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    }
+
+    function prefillClientOrderForm() {
+      if (!state.currentUser || state.currentUser.role !== 'client') return;
+      const userOrders = getOrders().filter(o => o.userId === state.currentUser.id);
+      const lastOrder = userOrders[0];
+
+      state.orderForm.companyName = (lastOrder && lastOrder.companyName) || state.currentUser.companyName || '';
+      state.orderForm.contactName = (lastOrder && lastOrder.contactName) || state.currentUser.name || '';
+      // Prioriza o endereço salvo no perfil do cliente; se não houver, usa o último pedido com endereço
+      state.orderForm.address = (state.currentUser.address && state.currentUser.address.trim() !== '')
+        ? state.currentUser.address.trim()
+        : ((lastOrder && lastOrder.address) || '');
+      state.orderForm.deliveryMethod = (lastOrder && lastOrder.deliveryMethod) || 'delivery';
+      state.orderForm.paymentMethod = (lastOrder && lastOrder.paymentMethod) || 'Pix';
+      state.orderForm.isEditingAddress = !state.orderForm.address.trim();
+      state.orderForm.saveAddressToProfile = true;
+    }
+
+    // ============================================================================
+    // NOTIFICAÇÕES VISUAIS (TOAST), CLIPBOARD & MODAIS
+    // ============================================================================
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        error: 'bg-red-700 text-white border-red-600',
+        info: 'bg-coffee-900 text-amber-50 border-coffee-700',
+      };
+
+      const icons = {
+        success: `<svg class="w-5 h-5 shrink-0 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
+        error: `<svg class="w-5 h-5 shrink-0 text-red-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>`,
+        info: `<svg class="w-5 h-5 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-glide-lg text-sm font-semibold transition-all duration-300 transform translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      toast.innerHTML = `${icons[type] || icons.info}<span>${escapeHTML(message)}</span>`;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Chave Pix copiada!', 'success');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.', 'error');
+      }
+    }
+
+    function closeModal() {
+      const modalRoot = document.getElementById('modal-root');
+      modalRoot.classList.add('hidden');
+      modalRoot.classList.remove('flex');
+      modalRoot.innerHTML = '';
+    }
+
+    function closeModalAndGoHistory() {
+      closeModal();
+      state.clientTab = 'my-orders';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openOrderConfirmationModal(order) {
+      const modalRoot = document.getElementById('modal-root');
+      const settings = getSettings();
+      modalRoot.classList.remove('hidden');
+      modalRoot.classList.add('flex');
+
+      const itemsHtml = order.items.map(item => `
+        <div class="flex justify-between items-center py-2 border-b border-coffee-100 last:border-none text-sm">
+          <div>
+            <span class="font-bold text-coffee-900">${item.quantity}x</span>
+            <span class="text-coffee-800">${escapeHTML(item.productName)} (Tam. ${item.size})</span>
+          </div>
+          <span class="font-semibold text-coffee-900">${formatCurrency(item.quantity * item.unitPrice)}</span>
+        </div>
+      `).join('');
+
+      modalRoot.innerHTML = `
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-glide-lg border border-coffee-100 animate-modal my-auto">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-extrabold text-center text-coffee-900">Pedido Confirmado!</h3>
+          <p class="text-center text-sm text-coffee-600 mt-1">Código <span class="font-bold text-amber-700">${escapeHTML(order.id)}</span> registrado com sucesso.</p>
+
+          <div class="mt-5 bg-cream rounded-2xl p-4 border border-coffee-100">
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-coffee-600 mb-2">
+              <span>Resumo dos Pães</span>
+              <span>${order.totalUnits} un.</span>
+            </div>
+            <div>${itemsHtml}</div>
+            <div class="mt-3 pt-3 border-t border-coffee-200 flex justify-between items-center">
+              <span class="text-sm font-bold text-coffee-800">Total do Pedido</span>
+              <span class="text-xl font-extrabold text-amber-700">${formatCurrency(order.totalAmount)}</span>
+            </div>
+          </div>
+
+          <div class="mt-4 bg-amber-50/70 rounded-2xl p-3.5 border border-amber-200/70 text-sm space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="font-bold text-coffee-900 flex items-center gap-2">
+                ${order.deliveryMethod === 'delivery'
+                  ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">Entrega</span>'
+                  : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">Retirada no Local</span>'}
+                <span>${escapeHTML(order.companyName)}</span>
+              </div>
+              ${getPaymentMethodBadgeHTML(order.paymentMethod)}
+            </div>
+            <p class="text-xs text-coffee-700">
+              ${order.deliveryMethod === 'delivery'
+                ? `<strong>Endereço:</strong> ${escapeHTML(order.address)}`
+                : '<strong>Local:</strong> Retirada no balcão da panificadora'}
+            </p>
+            ${order.paymentMethod === 'Pix' && settings.pixKey ? `
+              <div class="mt-2 pt-2 border-t border-amber-200/80 flex items-center justify-between gap-2">
+                <div class="text-xs text-coffee-800 truncate">
+                  <strong>Chave Pix:</strong> <span class="font-mono">${escapeHTML(settings.pixKey)}</span>
+                </div>
+                <button type="button" onclick="copyTextFallback('${escapeHTML(settings.pixKey)}')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold shrink-0">
+                  Copiar
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-2.5">
+            <button onclick="closeModalAndGoHistory()" class="w-full min-h-[50px] bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-bold rounded-2xl shadow-glide transition">
+              Ver Meus Pedidos
+            </button>
+            <button onclick="closeModal()" class="w-full min-h-[46px] bg-coffee-100 hover:bg-coffee-200 text-coffee-900 font-semibold rounded-2xl transition">
+              Fazer Outro Pedido
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ============================================================================
+    // ÍCONES SVG ARTESANAIS E OFICIAIS
+    // ============================================================================
+
+    const ICONS = {
+      logo: `<svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 38C10 26.9543 19.8497 18 32 18C44.1503 18 54 26.9543 54 38C54 41.866 50.866 45 47 45H17C13.134 45 10 41.866 10 38Z" fill="#F59E0B"/>
+        <path d="M22 23L26 29M32 21V28M42 23L38 29" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round"/>
+        <rect x="14" y="48" width="36" height="4" rx="2" fill="#B45309"/>
+      </svg>`,
+      bisnaga: `<svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="20" width="48" height="24" rx="12" transform="rotate(-12 32 32)" fill="#F59E0B"/>
+        <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(-12 32 32)" fill="#FBBF24"/>
+        <path d="M21 29L25 35M30 27L34 33M39 25L43 31" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+      hamburguer: `<svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 30C12 20.0589 20.9543 14 32 14C43.0457 14 52 20.0589 52 30H12Z" fill="#F59E0B"/>
+        <circle cx="24" cy="21" r="1.6" fill="#FEF3C7"/>
+        <circle cx="32" cy="19" r="1.6" fill="#FEF3C7"/>
+        <circle cx="40" cy="22" r="1.6" fill="#FEF3C7"/>
+        <circle cx="28" cy="25" r="1.5" fill="#FEF3C7"/>
+        <circle cx="36" cy="25" r="1.5" fill="#FEF3C7"/>
+        <path d="M11 33C14 35 18 32 21 34C24 36 28 32 32 34C36 36 40 32 43 34C46 36 50 33 53 33" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+        <rect x="11" y="37" width="42" height="5" rx="2.5" fill="#78350F"/>
+        <path d="M13 44H51C51 47.866 47.866 50 44 50H20C16.134 50 13 47.866 13 44Z" fill="#FBBF24"/>
+      </svg>`,
+      truck: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+      </svg>`,
+      store: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+      </svg>`,
+      whatsapp: `<svg class="w-7 h-7 fill-current" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>`
+    };
+
+    // ============================================================================
+    // LÓGICA DE AUTENTICAÇÃO
+    // ============================================================================
+
+    function togglePasswordVisibility(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!input || !btn) return;
+
+      const isCurrentlyHidden = input.type === 'password';
+      state.showPassword = isCurrentlyHidden;
+      input.type = isCurrentlyHidden ? 'text' : 'password';
+
+      btn.setAttribute('aria-label', isCurrentlyHidden ? 'Bloquear / Ocultar senha' : 'Ver / Mostrar senha');
+      btn.setAttribute('title', isCurrentlyHidden ? 'Ocultar senha' : 'Ver senha');
+      btn.innerHTML = isCurrentlyHidden ? getEyeOffIconSVG() : getEyeIconSVG();
+    }
+
+    function getEyeIconSVG() {
+      return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>`;
+    }
+
+    function getEyeOffIconSVG() {
+      return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+      </svg>`;
+    }
+
+    function activateAdminLoginFocus() {
+      state.authMode = 'login';
+      state.loginPortalHint = 'admin';
+      render();
+      setTimeout(() => {
+        fillTestCredentials('admin');
+        document.getElementById('auth-email')?.focus();
+      }, 40);
+    }
+
+    function fillTestCredentials(type) {
+      const emailInput = document.getElementById('auth-email');
+      const passInput = document.getElementById('auth-password');
+      if (!emailInput || !passInput) return;
+
+      if (type === 'admin') {
+        emailInput.value = 'admin@padaria.com';
+        passInput.value = '123456';
+        showToast('Credenciais de Administrador preenchidas!', 'info');
+      } else {
+        emailInput.value = 'cliente@hamburgueria.com';
+        passInput.value = '123456';
+        showToast('Credenciais de Cliente preenchidas!', 'info');
+      }
+    }
+
+    function switchAuthMode(mode) {
+      state.authMode = mode;
+      state.showPassword = false;
+      render();
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value.trim();
+
+      if (!email || !password) {
+        showToast('Preencha o e-mail/usuário e a senha.', 'error');
+        return;
+      }
+
+      const users = getUsers();
+      const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+      if (!found) {
+        showToast('Usuário ou senha incorretos. Tente novamente.', 'error');
+        return;
+      }
+
+      state.currentUser = found;
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(found));
+
+      if (found.role === 'client') {
+        state.clientTab = 'new-order';
+        resetCart();
+        prefillClientOrderForm();
+      } else {
+        state.adminTab = 'orders';
+      }
+
+      showToast(`Bem-vindo(a), ${found.name}!`, 'success');
+      render();
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const companyName = document.getElementById('reg-company').value.trim();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const address = document.getElementById('reg-address').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+
+      if (!companyName || !name || !email || !address || !password) {
+        showToast('Por favor, preencha todos os campos obrigatórios, incluindo o endereço.', 'error');
+        return;
+      }
+
+      if (password.length < 4) {
+        showToast('A senha deve ter pelo menos 4 caracteres.', 'error');
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Este e-mail/usuário já está cadastrado.', 'error');
+        return;
+      }
+
+      const newUser = {
+        id: 'usr-' + Date.now(),
+        role: 'client',
+        companyName,
+        name,
+        email,
+        password,
+        phone: '',
+        address
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+
+      state.currentUser = newUser;
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(newUser));
+      state.clientTab = 'new-order';
+      resetCart();
+      prefillClientOrderForm();
+
+      showToast('Conta e endereço cadastrados com sucesso! Já pode fazer seu pedido.', 'success');
+      render();
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      state.authMode = 'login';
+      state.loginPortalHint = 'client';
+      showToast('Você saiu da sua conta.', 'info');
+      render();
+    }
+
+    // ============================================================================
+    // LÓGICA DO CLIENTE (CARRINHO, PEDIDOS, WHATSAPP & REPETIR PEDIDO)
+    // ============================================================================
+
+    function resetCart() {
+      Object.keys(state.cart).forEach(key => {
+        state.cart[key] = 0;
+      });
+    }
+
+    function getCartTotals() {
+      const settings = getSettings();
+      const unitPrice = Number(settings.unitPrice) || 1.50;
+      let totalUnits = 0;
+      const items = [];
+
+      settings.catalog.forEach(product => {
+        if (!product.active) return;
+        product.sizes.forEach(s => {
+          if (!s.active) return;
+          const key = `${product.id}_${s.size}`;
+          const qty = parseInt(state.cart[key], 10) || 0;
+          if (qty > 0) {
+            totalUnits += qty;
+            items.push({
+              productId: product.id,
+              productName: product.name,
+              size: s.size,
+              quantity: qty,
+              unitPrice: unitPrice
+            });
+          }
+        });
+      });
+
+      return {
+        items,
+        totalUnits,
+        totalAmount: totalUnits * unitPrice
+      };
+    }
+
+    function updateItemQuantity(productId, size, delta) {
+      const key = `${productId}_${size}`;
+      const current = parseInt(state.cart[key], 10) || 0;
+      const next = Math.max(0, Math.min(9999, current + delta));
+      state.cart[key] = next;
+
+      const inputEl = document.getElementById(`qty-${key}`);
+      if (inputEl) inputEl.value = next;
+
+      const rowEl = document.getElementById(`row-${key}`);
+      if (rowEl) {
+        if (next > 0) {
+          rowEl.classList.add('bg-amber-50/80', 'border-amber-300');
+          rowEl.classList.remove('bg-cream/60', 'border-coffee-100');
+        } else {
+          rowEl.classList.remove('bg-amber-50/80', 'border-amber-300');
+          rowEl.classList.add('bg-cream/60', 'border-coffee-100');
+        }
+      }
+
+      updateClientSummaryBar();
+    }
+
+    function setItemQuantityDirect(productId, size, rawValue) {
+      const key = `${productId}_${size}`;
+      let parsed = parseInt(rawValue, 10);
+      if (isNaN(parsed) || parsed < 0) parsed = 0;
+      if (parsed > 9999) parsed = 9999;
+      state.cart[key] = parsed;
+
+      const rowEl = document.getElementById(`row-${key}`);
+      if (rowEl) {
+        if (parsed > 0) {
+          rowEl.classList.add('bg-amber-50/80', 'border-amber-300');
+          rowEl.classList.remove('bg-cream/60', 'border-coffee-100');
+        } else {
+          rowEl.classList.remove('bg-amber-50/80', 'border-amber-300');
+          rowEl.classList.add('bg-cream/60', 'border-coffee-100');
+        }
+      }
+
+      updateClientSummaryBar();
+    }
+
+    function updateClientSummaryBar() {
+      const { totalUnits, totalAmount } = getCartTotals();
+      const unitsEl = document.getElementById('summary-total-units');
+      const amountEl = document.getElementById('summary-total-amount');
+      const btnSubmit = document.getElementById('btn-confirm-order');
+
+      if (unitsEl) unitsEl.textContent = `${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'}`;
+      if (amountEl) amountEl.textContent = formatCurrency(totalAmount);
+
+      if (btnSubmit) {
+        if (totalUnits > 0) {
+          btnSubmit.classList.remove('opacity-70');
+        } else {
+          btnSubmit.classList.add('opacity-70');
+        }
+      }
+    }
+
+    function setDeliveryMethod(method) {
+      state.orderForm.deliveryMethod = method;
+      if (method === 'delivery' && !state.orderForm.address.trim() && state.currentUser && state.currentUser.address) {
+        state.orderForm.address = state.currentUser.address;
+      }
+      render();
+    }
+
+    function toggleAddressEditor(forceOpen = null) {
+      if (typeof forceOpen === 'boolean') {
+        state.orderForm.isEditingAddress = forceOpen;
+      } else {
+        state.orderForm.isEditingAddress = !state.orderForm.isEditingAddress;
+      }
+      render();
+      if (state.orderForm.isEditingAddress) {
+        setTimeout(() => {
+          const addrInput = document.getElementById('input-address');
+          if (addrInput) {
+            addrInput.focus();
+            addrInput.select();
+          }
+        }, 40);
+      }
+    }
+
+    function confirmAddressChange() {
+      const inputEl = document.getElementById('input-address');
+      const nextAddress = (inputEl ? inputEl.value : state.orderForm.address || '').trim();
+
+      if (!nextAddress) {
+        showToast('Informe um endereço de entrega válido antes de confirmar.', 'error');
+        inputEl?.focus();
+        return;
+      }
+
+      state.orderForm.address = nextAddress;
+      state.orderForm.isEditingAddress = false;
+
+      if (state.orderForm.saveAddressToProfile && state.currentUser) {
+        const users = getUsers();
+        const userIndex = users.findIndex(u => u.id === state.currentUser.id);
+        if (userIndex !== -1) {
+          users[userIndex].address = nextAddress;
+          saveUsers(users);
+          state.currentUser = users[userIndex];
+          localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.currentUser));
+        }
+        showToast('Endereço atualizado no pedido e salvo no seu perfil!', 'success');
+      } else {
+        showToast('Endereço atualizado apenas para este pedido!', 'info');
+      }
+
+      render();
+    }
+
+    function setPaymentMethod(method) {
+      state.orderForm.paymentMethod = method;
+      render();
+    }
+
+    function syncOrderFormField(field, value) {
+      state.orderForm[field] = value;
+      // Atualiza também o link do botão flutuante do WhatsApp caso o nome mude
+      const waBtn = document.getElementById('client-whatsapp-fab');
+      if (waBtn) {
+        const nextUrl = buildClientWhatsAppUrl();
+        if (nextUrl) waBtn.setAttribute('href', nextUrl);
+      }
+    }
+
+    function handleConfirmOrder(event) {
+      event.preventDefault();
+      const { items, totalUnits, totalAmount } = getCartTotals();
+
+      if (totalUnits <= 0) {
+        showToast('Selecione pelo menos 1 pão antes de confirmar o pedido.', 'error');
+        return;
+      }
+
+      const companyName = state.orderForm.companyName.trim();
+      const contactName = state.orderForm.contactName.trim();
+      const deliveryMethod = state.orderForm.deliveryMethod;
+      const paymentMethod = state.orderForm.paymentMethod;
+      const address = state.orderForm.address.trim();
+
+      if (!paymentMethod) {
+        showToast('Selecione a Forma de Pagamento (Pix, Dinheiro ou Cartão).', 'error');
+        return;
+      }
+
+      if (!companyName) {
+        showToast('Informe o Nome da Empresa / Estabelecimento.', 'error');
+        document.getElementById('input-company')?.focus();
+        return;
+      }
+
+      if (!contactName) {
+        showToast('Informe o Nome Completo do Responsável.', 'error');
+        document.getElementById('input-contact')?.focus();
+        return;
+      }
+
+      if (deliveryMethod === 'delivery' && !address) {
+        showToast('Para Entrega, o Endereço Completo é obrigatório.', 'error');
+        document.getElementById('input-address')?.focus();
+        return;
+      }
+
+      const orders = getOrders();
+      const maxNum = orders.reduce((max, o) => {
+        const num = parseInt(String(o.id).replace(/\D/g, ''), 10);
+        return !isNaN(num) && num > max ? num : max;
+      }, 1000);
+
+      const newOrder = {
+        id: `PED-${maxNum + 1}`,
+        userId: state.currentUser.id,
+        companyName,
+        contactName,
+        deliveryMethod,
+        paymentMethod,
+        paymentStatus: 'pending',
+        address: deliveryMethod === 'delivery' ? address : '',
+        items,
+        totalUnits,
+        totalAmount,
+        createdAt: new Date().toISOString()
+      };
+
+      orders.unshift(newOrder);
+      saveOrders(orders);
+
+      // Atualiza dados padrão do usuário no cadastro
+      const users = getUsers();
+      const userIndex = users.findIndex(u => u.id === state.currentUser.id);
+      if (userIndex !== -1) {
+        users[userIndex].companyName = companyName;
+        users[userIndex].name = contactName;
+        if (deliveryMethod === 'delivery' && address && (state.orderForm.saveAddressToProfile || !users[userIndex].address)) {
+          users[userIndex].address = address;
+        }
+        saveUsers(users);
+        state.currentUser = users[userIndex];
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.currentUser));
+      }
+
+      state.orderForm.isEditingAddress = false;
+      resetCart();
+      render();
+      openOrderConfirmationModal(newOrder);
+    }
+
+    function handleRepeatOrder(orderId) {
+      const orders = getOrders();
+      const target = orders.find(o => o.id === orderId);
+      if (!target) return;
+
+      resetCart();
+      target.items.forEach(item => {
+        const key = `${item.productId}_${item.size}`;
+        if (Object.prototype.hasOwnProperty.call(state.cart, key)) {
+          state.cart[key] = item.quantity;
+        }
+      });
+
+      state.orderForm.companyName = target.companyName;
+      state.orderForm.contactName = target.contactName;
+      state.orderForm.deliveryMethod = target.deliveryMethod;
+      state.orderForm.paymentMethod = target.paymentMethod || 'Pix';
+      if (target.address) {
+        state.orderForm.address = target.address;
+      }
+
+      state.clientTab = 'new-order';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Itens do pedido ${target.id} carregados! Revise e confirme.`, 'info');
+    }
+
+    function handleWhatsAppMissingAlert() {
+      showToast('O WhatsApp da panificadora ainda não foi configurado pelo administrador.', 'info');
+    }
+
+    // ============================================================================
+    // LÓGICA DA ÁREA DE ADMINISTRAÇÃO (PAGAMENTOS, CLIENTES B2B, CATÁLOGO & WHATSAPP)
+    // ============================================================================
+
+    function setAdminFilter(key, value) {
+      state.adminFilters[key] = value;
+      if (key === 'specificDate' && value) {
+        state.adminFilters.period = 'all';
+      }
+      if (key === 'period' && value !== 'all') {
+        state.adminFilters.specificDate = '';
+      }
+      render();
+    }
+
+    function clearAdminFilters() {
+      state.adminFilters = {
+        period: 'all',
+        specificDate: '',
+        company: 'all',
+        deliveryMethod: 'all',
+        paymentMethod: 'all',
+        paymentStatus: 'all'
+      };
+      render();
+      showToast('Filtros redefinidos.', 'info');
+    }
+
+    function getFilteredAdminOrders() {
+      const orders = getOrders();
+      const { period, specificDate, company, deliveryMethod, paymentMethod, paymentStatus } = state.adminFilters;
+      const now = new Date();
+
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      const startOfWeek = new Date(startOfToday);
+      startOfWeek.setDate(startOfToday.getDate() - startOfToday.getDay());
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+      const startOfYear = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
+
+      return orders.filter(order => {
+        const orderDate = new Date(order.createdAt);
+
+        if (specificDate) {
+          if (toLocalDateInputString(orderDate) !== specificDate) return false;
+        } else if (period !== 'all') {
+          if (period === 'today' && orderDate < startOfToday) return false;
+          if (period === 'week' && orderDate < startOfWeek) return false;
+          if (period === 'month' && orderDate < startOfMonth) return false;
+          if (period === 'year' && orderDate < startOfYear) return false;
+        }
+
+        if (company !== 'all' && order.companyName !== company) return false;
+        if (deliveryMethod !== 'all' && order.deliveryMethod !== deliveryMethod) return false;
+        if (paymentMethod !== 'all' && (order.paymentMethod || 'Pix') !== paymentMethod) return false;
+
+        const currentPayStatus = order.paymentStatus === 'paid' ? 'paid' : 'pending';
+        if (paymentStatus !== 'all' && currentPayStatus !== paymentStatus) return false;
+
+        return true;
+      });
+    }
+
+    function getProductionSummary(filteredOrders) {
+      const settings = getSettings();
+      const map = {};
+      settings.catalog.forEach(p => {
+        p.sizes.forEach(s => {
+          const key = `${p.id}_${s.size}`;
+          map[key] = {
+            productName: p.name,
+            size: s.size,
+            totalQuantity: 0
+          };
+        });
+      });
+
+      filteredOrders.forEach(order => {
+        order.items.forEach(item => {
+          const key = `${item.productId}_${item.size}`;
+          if (!map[key]) {
+            map[key] = {
+              productName: item.productName,
+              size: item.size,
+              totalQuantity: 0
+            };
+          }
+          map[key].totalQuantity += item.quantity;
+        });
+      });
+
+      return Object.values(map);
+    }
+
+    function handleAdminSetPaymentStatus(orderId, newPaymentStatus) {
+      const orders = getOrders();
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+
+      orders[idx].paymentStatus = newPaymentStatus === 'paid' ? 'paid' : 'pending';
+      saveOrders(orders);
+      const label = orders[idx].paymentStatus === 'paid' ? 'Pago' : 'Pendente';
+      showToast(`Pagamento do pedido ${orderId} marcado como "${label}"!`, 'success');
+      render();
+    }
+
+    function openDeleteOrderModal(orderId) {
+      const modalRoot = document.getElementById('modal-root');
+      modalRoot.classList.remove('hidden');
+      modalRoot.classList.add('flex');
+
+      modalRoot.innerHTML = `
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-glide-lg border border-coffee-100 animate-modal my-auto text-center">
+          <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-coffee-900">Excluir Pedido ${escapeHTML(orderId)}?</h3>
+          <p class="text-xs text-coffee-600 mt-1.5">Esta ação removerá o registro permanentemente dos relatórios.</p>
+          <div class="mt-5 grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="closeModal()" class="min-h-[46px] rounded-2xl bg-coffee-100 hover:bg-coffee-200 text-coffee-900 font-bold text-sm transition">
+              Cancelar
+            </button>
+            <button type="button" onclick="confirmDeleteOrder('${escapeHTML(orderId)}')" class="min-h-[46px] rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+              Sim, Excluir
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmDeleteOrder(orderId) {
+      const updated = getOrders().filter(o => o.id !== orderId);
+      saveOrders(updated);
+      closeModal();
+      showToast(`Pedido ${orderId} excluído.`, 'info');
+      render();
+    }
+
+    // --- Gestão de Clientes B2B (Aba 2 do Admin) ---
+
+    function openClientFormModal(userId = null) {
+      const users = getUsers();
+      const existing = userId ? users.find(u => u.id === userId) : null;
+      const isEdit = Boolean(existing);
+
+      const modalRoot = document.getElementById('modal-root');
+      modalRoot.classList.remove('hidden');
+      modalRoot.classList.add('flex');
+
+      modalRoot.innerHTML = `
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-glide-lg border border-coffee-100 animate-modal my-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-extrabold text-coffee-900">${isEdit ? 'Editar Cliente B2B' : 'Novo Cliente B2B'}</h3>
+            <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-cream hover:bg-coffee-100 text-coffee-700 flex items-center justify-center font-bold">✕</button>
+          </div>
+
+          <form onsubmit="handleAdminSaveClient(event, ${isEdit ? `'${escapeHTML(existing.id)}'` : 'null'})" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-coffee-800 mb-1">Nome da Empresa / Estabelecimento *</label>
+              <input id="adm-cli-company" type="text" required value="${escapeHTML(existing ? existing.companyName : '')}" placeholder="Ex: Padaria & Café Central"
+                class="w-full min-h-[46px] px-3.5 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-coffee-800 mb-1">Nome Completo do Responsável *</label>
+              <input id="adm-cli-name" type="text" required value="${escapeHTML(existing ? existing.name : '')}" placeholder="Ex: Roberto Almeida"
+                class="w-full min-h-[46px] px-3.5 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-coffee-800 mb-1">E-mail / Login *</label>
+                <input id="adm-cli-email" type="text" required value="${escapeHTML(existing ? existing.email : '')}" placeholder="cliente@empresa.com"
+                  class="w-full min-h-[46px] px-3.5 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-coffee-800 mb-1">Senha de Acesso *</label>
+                <input id="adm-cli-pass" type="text" required value="${escapeHTML(existing ? existing.password : '123456')}" placeholder="123456"
+                  class="w-full min-h-[46px] px-3.5 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-coffee-800 mb-1">Telefone / WhatsApp</label>
+              <input id="adm-cli-phone" type="text" value="${escapeHTML(existing ? (existing.phone || '') : '')}" placeholder="(15) 99999-9999"
+                class="w-full min-h-[46px] px-3.5 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-coffee-800 mb-1">Endereço Padrão de Entrega</label>
+              <input id="adm-cli-address" type="text" value="${escapeHTML(existing ? (existing.address || '') : '')}" placeholder="Rua, número e bairro"
+                class="w-full min-h-[46px] px-3.5 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600" />
+            </div>
+
+            <div class="pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="closeModal()" class="min-h-[48px] rounded-2xl bg-coffee-100 hover:bg-coffee-200 text-coffee-900 font-bold text-sm transition">
+                Cancelar
+              </button>
+              <button type="submit" class="min-h-[48px] rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-glide transition">
+                ${isEdit ? 'Salvar Alterações' : 'Cadastrar Cliente'}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleAdminSaveClient(event, userId) {
+      event.preventDefault();
+      const companyName = document.getElementById('adm-cli-company').value.trim();
+      const name = document.getElementById('adm-cli-name').value.trim();
+      const email = document.getElementById('adm-cli-email').value.trim().toLowerCase();
+      const password = document.getElementById('adm-cli-pass').value.trim();
+      const phone = document.getElementById('adm-cli-phone').value.trim();
+      const address = document.getElementById('adm-cli-address').value.trim();
+
+      if (!companyName || !name || !email || !password) {
+        showToast('Preencha todos os campos obrigatórios.', 'error');
+        return;
+      }
+
+      const users = getUsers();
+      const duplicate = users.find(u => u.email.toLowerCase() === email && u.id !== userId);
+      if (duplicate) {
+        showToast('Já existe outro cadastro com este e-mail/usuário.', 'error');
+        return;
+      }
+
+      if (userId) {
+        const idx = users.findIndex(u => u.id === userId);
+        if (idx !== -1) {
+          users[idx] = { ...users[idx], companyName, name, email, password, phone, address };
+          saveUsers(users);
+          showToast('Dados do cliente atualizados!', 'success');
+        }
+      } else {
+        users.push({
+          id: 'usr-' + Date.now(),
+          role: 'client',
+          companyName,
+          name,
+          email,
+          password,
+          phone,
+          address
+        });
+        saveUsers(users);
+        showToast('Novo cliente B2B cadastrado!', 'success');
+      }
+
+      closeModal();
+      render();
+    }
+
+    function openDeleteClientModal(userId, companyName) {
+      const modalRoot = document.getElementById('modal-root');
+      modalRoot.classList.remove('hidden');
+      modalRoot.classList.add('flex');
+
+      modalRoot.innerHTML = `
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-glide-lg border border-coffee-100 animate-modal my-auto text-center">
+          <h3 class="text-lg font-extrabold text-coffee-900">Remover Cliente?</h3>
+          <p class="text-xs text-coffee-600 mt-2">Deseja remover o acesso de <strong>${escapeHTML(companyName)}</strong>? Os pedidos históricos já feitos serão mantidos nos relatórios.</p>
+          <div class="mt-5 grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="closeModal()" class="min-h-[46px] rounded-2xl bg-coffee-100 hover:bg-coffee-200 text-coffee-900 font-bold text-sm transition">
+              Cancelar
+            </button>
+            <button type="button" onclick="confirmDeleteClient('${escapeHTML(userId)}')" class="min-h-[46px] rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+              Remover
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmDeleteClient(userId) {
+      const updated = getUsers().filter(u => u.id !== userId);
+      saveUsers(updated);
+      closeModal();
+      showToast('Cliente removido do cadastro.', 'info');
+      render();
+    }
+
+    // --- Gestão de Catálogo, WhatsApp, Preço Unitário e Pix (Aba 3 do Admin) ---
+
+    function handleSaveGeneralSettings(event) {
+      event.preventDefault();
+      const bakeryName = document.getElementById('cfg-bakery-name').value.trim() || 'Panificadora Pão & Arte';
+      const rawPrice = document.getElementById('cfg-unit-price').value.replace(',', '.');
+      const parsedPrice = parseFloat(rawPrice);
+      const pixKey = document.getElementById('cfg-pix-key').value.trim();
+      const rawWhatsapp = document.getElementById('cfg-whatsapp-number').value.trim();
+      const normalizedWhatsapp = normalizeWhatsAppDigits(rawWhatsapp);
+
+      if (isNaN(parsedPrice) || parsedPrice <= 0) {
+        showToast('Informe um preço unitário válido maior que zero.', 'error');
+        return;
+      }
+
+      if (rawWhatsapp && normalizedWhatsapp.length < 10) {
+        showToast('Informe um número de WhatsApp válido com DDD (ex: 15999990001).', 'error');
+        return;
+      }
+
+      const settings = getSettings();
+      settings.bakeryName = bakeryName;
+      settings.unitPrice = Number(parsedPrice.toFixed(2));
+      settings.pixKey = pixKey;
+      settings.whatsappNumber = normalizedWhatsapp;
+      saveSettings(settings);
+
+      showToast('Configurações de WhatsApp, Preço e Pix salvas com sucesso!', 'success');
+      render();
+    }
+
+    function toggleCatalogProductActive(productId) {
+      const settings = getSettings();
+      const prod = settings.catalog.find(p => p.id === productId);
+      if (!prod) return;
+
+      prod.active = !prod.active;
+      saveSettings(settings);
+      showToast(`${prod.name} ${prod.active ? 'ativado' : 'pausado'} no catálogo.`, 'info');
+      render();
+    }
+
+    function toggleCatalogSizeActive(productId, size) {
+      const settings = getSettings();
+      const prod = settings.catalog.find(p => p.id === productId);
+      if (!prod) return;
+      const sizeObj = prod.sizes.find(s => s.size === size);
+      if (!sizeObj) return;
+
+      sizeObj.active = !sizeObj.active;
+      saveSettings(settings);
+      showToast(`${prod.name} (${sizeObj.label}) ${sizeObj.active ? 'ativado' : 'pausado'}.`, 'info');
+      render();
+    }
+
+    // --- Exportação CSV e Impressão ---
+
+    function exportFilteredOrdersCSV() {
+      const filtered = getFilteredAdminOrders();
+      if (filtered.length === 0) {
+        showToast('Nenhum pedido encontrado nos filtros atuais para exportar.', 'error');
+        return;
+      }
+
+      const headers = [
+        'Codigo Pedido',
+        'Data e Hora',
+        'Empresa / Estabelecimento',
+        'Nome do Responsavel',
+        'Modalidade',
+        'Endereco de Entrega',
+        'Itens Detalhados',
+        'Qtd Total Paes',
+        'Forma de Pagamento',
+        'Status do Pagamento',
+        'Valor Total (R$)'
+      ];
+
+      const rows = filtered.map(order => {
+        const itemsText = order.items
+          .map(i => `${i.quantity}x ${i.productName} (Tam ${i.size})`)
+          .join(' | ');
+        const modalityText = order.deliveryMethod === 'delivery' ? 'Entrega' : 'Retirada no Local';
+        const paymentText = order.paymentMethod || 'Pix';
+        const paymentStatusText = order.paymentStatus === 'paid' ? 'Pago' : 'Pendente';
+        const addressText = order.deliveryMethod === 'delivery' ? order.address : 'Retirada no Balcao';
+        const totalFormatted = order.totalAmount.toFixed(2).replace('.', ',');
+
+        return [
+          order.id,
+          formatDateTime(order.createdAt),
+          order.companyName,
+          order.contactName,
+          modalityText,
+          addressText,
+          itemsText,
+          order.totalUnits,
+          paymentText,
+          paymentStatusText,
+          totalFormatted
+        ].map(field => `"${String(field).replace(/"/g, '""')}"`).join(';');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      const todayStamp = toLocalDateInputString(new Date());
+      link.setAttribute('href', url);
+      link.setAttribute('download', `Relatorio_Pedidos_PaoEArte_${todayStamp}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Relatório CSV exportado (${filtered.length} pedidos)!`, 'success');
+    }
+
+    function printReport() {
+      window.print();
+    }
+
+    // ============================================================================
+    // RENDERIZAÇÃO DAS TELAS
+    // ============================================================================
+
+    function renderAuthScreen() {
+      const isLogin = state.authMode === 'login';
+      const isAdminHint = state.loginPortalHint === 'admin';
+      const settings = getSettings();
+
+      return `
+        <div class="min-h-screen flex flex-col justify-center items-center px-4 py-8 bg-cream">
+          <div class="w-full max-w-md animate-view">
+
+            <!-- Seletor Superior Destacado: Portal Cliente vs Área Administrativa -->
+            <div class="mb-5 bg-white p-1.5 rounded-2xl shadow-glide border border-coffee-100 grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="state.loginPortalHint='client'; state.authMode='login'; render();"
+                class="min-h-[44px] px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${!isAdminHint ? 'bg-amber-600 text-white shadow-xs' : 'text-coffee-700 hover:bg-cream'}">
+                <span>🥖</span>
+                <span>Sou Cliente B2B</span>
+              </button>
+              <button type="button" onclick="activateAdminLoginFocus()"
+                class="min-h-[44px] px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${isAdminHint ? 'bg-coffee-900 text-amber-300 shadow-xs' : 'text-coffee-800 hover:bg-cream'}">
+                <span>🛡️</span>
+                <span>Área Administrativa</span>
+              </button>
+            </div>
+
+            <!-- Marca & Boas-vindas -->
+            <div class="text-center mb-6">
+              <div class="w-16 h-16 rounded-3xl ${isAdminHint ? 'bg-coffee-900 text-amber-400' : 'bg-amber-100'} border border-amber-200 flex items-center justify-center mx-auto shadow-glide mb-3">
+                ${ICONS.logo}
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-coffee-900">${escapeHTML(settings.bakeryName)}</h1>
+              <p class="text-sm text-coffee-600 mt-1">
+                ${isAdminHint
+                  ? 'Painel de Gestão, Pagamentos e Controle de Pedidos'
+                  : 'Pedidos recorrentes rápidos para parceiros B2B'}
+              </p>
+            </div>
+
+            <!-- Card Principal de Autenticação -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-glide border border-coffee-100">
+              <!-- Seletor de Abas Entrar / Criar Conta -->
+              <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-cream rounded-2xl mb-6 border border-coffee-100">
+                <button type="button" onclick="switchAuthMode('login')" class="min-h-[44px] rounded-xl font-bold text-sm transition ${isLogin ? 'bg-white text-coffee-900 shadow-xs' : 'text-coffee-600 hover:text-coffee-900'}">
+                  Entrar
+                </button>
+                <button type="button" onclick="switchAuthMode('register')" class="min-h-[44px] rounded-xl font-bold text-sm transition ${!isLogin ? 'bg-white text-coffee-900 shadow-xs' : 'text-coffee-600 hover:text-coffee-900'}">
+                  Criar Conta Cliente
+                </button>
+              </div>
+
+              ${isLogin ? `
+                <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                  <div>
+                    <label for="auth-email" class="block text-sm font-bold text-coffee-800 mb-1.5">E-mail ou Usuário</label>
+                    <input id="auth-email" type="text" required autocomplete="username" placeholder="seuemail@empresa.com"
+                      class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="auth-password" class="block text-sm font-bold text-coffee-800 mb-1.5">Senha</label>
+                    <div class="relative flex items-center">
+                      <input id="auth-password" type="${state.showPassword ? 'text' : 'password'}" required autocomplete="current-password" placeholder="••••••"
+                        class="w-full min-h-[50px] pl-4 pr-14 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                      <button id="btn-toggle-login-pass" type="button"
+                        onclick="togglePasswordVisibility('auth-password', 'btn-toggle-login-pass')"
+                        aria-label="${state.showPassword ? 'Bloquear / Ocultar senha' : 'Ver / Mostrar senha'}"
+                        title="${state.showPassword ? 'Ocultar senha' : 'Ver senha'}"
+                        class="absolute right-1.5 w-11 h-11 rounded-xl flex items-center justify-center text-coffee-600 hover:text-amber-700 hover:bg-amber-50 active:scale-95 transition">
+                        ${state.showPassword ? getEyeOffIconSVG() : getEyeIconSVG()}
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full min-h-[52px] mt-2 ${isAdminHint ? 'bg-coffee-900 hover:bg-coffee-800' : 'bg-amber-600 hover:bg-amber-700'} active:scale-[0.99] text-white font-extrabold text-base rounded-2xl shadow-glide transition">
+                    ${isAdminHint ? 'Entrar na Administração' : 'Entrar no Aplicativo'}
+                  </button>
+                </form>
+              ` : `
+                <form onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+                  <div>
+                    <label for="reg-company" class="block text-sm font-bold text-coffee-800 mb-1.5">Nome da Empresa / Estabelecimento *</label>
+                    <input id="reg-company" type="text" required placeholder="Ex: Lanchonete Bom Sabor"
+                      class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="reg-name" class="block text-sm font-bold text-coffee-800 mb-1.5">Nome Completo do Responsável *</label>
+                    <input id="reg-name" type="text" required placeholder="Ex: João Pereira"
+                      class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="reg-email" class="block text-sm font-bold text-coffee-800 mb-1.5">E-mail ou Usuário de Acesso *</label>
+                    <input id="reg-email" type="text" required placeholder="joao@empresa.com"
+                      class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="reg-address" class="block text-sm font-bold text-coffee-800 mb-1.5">Endereço Completo de Entrega *</label>
+                    <input id="reg-address" type="text" required placeholder="Rua, número, bairro e cidade"
+                      class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="reg-password" class="block text-sm font-bold text-coffee-800 mb-1.5">Criar Senha *</label>
+                    <div class="relative flex items-center">
+                      <input id="reg-password" type="${state.showPassword ? 'text' : 'password'}" required placeholder="Mínimo 4 caracteres"
+                        class="w-full min-h-[50px] pl-4 pr-14 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+                      <button id="btn-toggle-reg-pass" type="button"
+                        onclick="togglePasswordVisibility('reg-password', 'btn-toggle-reg-pass')"
+                        aria-label="${state.showPassword ? 'Bloquear / Ocultar senha' : 'Ver / Mostrar senha'}"
+                        title="${state.showPassword ? 'Ocultar senha' : 'Ver senha'}"
+                        class="absolute right-1.5 w-11 h-11 rounded-xl flex items-center justify-center text-coffee-600 hover:text-amber-700 hover:bg-amber-50 active:scale-95 transition">
+                        ${state.showPassword ? getEyeOffIconSVG() : getEyeIconSVG()}
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full min-h-[52px] mt-2 bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-extrabold text-base rounded-2xl shadow-glide transition">
+                    Criar Minha Conta
+                  </button>
+                </form>
+              `}
+            </div>
+
+            <!-- Cartão Discreto de Acesso Rápido para Testes -->
+            ${isLogin ? `
+              <div class="mt-5 bg-white/85 rounded-2xl p-4 border border-coffee-200/70 shadow-xs">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-coffee-600">Acesso Rápido (Demonstração)</span>
+                  <span class="text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">Senha: 123456</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="state.loginPortalHint='client'; fillTestCredentials('client');" class="min-h-[46px] px-3 py-2 rounded-xl bg-cream hover:bg-amber-50 border border-coffee-200 text-left transition group">
+                    <div class="text-xs font-extrabold text-coffee-900 group-hover:text-amber-700">1. Conta Cliente</div>
+                    <div class="text-[11px] text-coffee-600 truncate">cliente@hamburgueria.com</div>
+                  </button>
+                  <button type="button" onclick="state.loginPortalHint='admin'; fillTestCredentials('admin');" class="min-h-[46px] px-3 py-2 rounded-xl bg-coffee-900 hover:bg-coffee-800 text-left transition group">
+                    <div class="text-xs font-extrabold text-amber-300">2. Conta Admin</div>
+                    <div class="text-[11px] text-coffee-200 truncate">admin@padaria.com</div>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHeader(subtitle, isAdmin = false) {
+      const settings = getSettings();
+      return `
+        <header class="sticky top-0 z-30 ${isAdmin ? 'bg-coffee-900 text-white border-coffee-800' : 'bg-white/95 text-coffee-900 border-coffee-100'} backdrop-blur-md border-b no-print">
+          <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl ${isAdmin ? 'bg-amber-500/20 border border-amber-400/30' : 'bg-amber-100'} flex items-center justify-center shrink-0">
+                ${ICONS.logo}
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-base leading-tight truncate flex items-center gap-2">
+                  <span>${escapeHTML(settings.bakeryName)}</span>
+                  ${isAdmin ? '<span class="px-2 py-0.5 rounded-md bg-amber-500 text-coffee-900 text-[10px] font-black uppercase tracking-wider">ADMIN</span>' : '<span class="text-amber-600">B2B</span>'}
+                </div>
+                <div class="text-xs font-medium ${isAdmin ? 'text-coffee-200' : 'text-coffee-600'} truncate">${escapeHTML(subtitle)}</div>
+              </div>
+            </div>
+            <button type="button" onclick="handleLogout()" title="Sair da conta"
+              class="min-h-[42px] px-3.5 rounded-xl ${isAdmin ? 'bg-coffee-800 hover:bg-red-900/60 text-amber-100 border-coffee-700' : 'bg-cream hover:bg-red-50 text-coffee-700 hover:text-red-700 border-coffee-200/80'} border text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+              </svg>
+              <span>Sair</span>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    // ============================================================================
+    // VISÃO DO CLIENTE + BOTÃO FLUTUANTE DO WHATSAPP
+    // ============================================================================
+
+    function renderClientNewOrderTab() {
+      const { totalUnits, totalAmount } = getCartTotals();
+      const isDelivery = state.orderForm.deliveryMethod === 'delivery';
+      const settings = getSettings();
+      const unitPrice = Number(settings.unitPrice) || 1.50;
+      const activeProducts = settings.catalog.filter(p => p.active);
+
+      const productCardsHtml = activeProducts.map(product => {
+        const iconSvg = product.id === 'bisnaga' ? ICONS.bisnaga : ICONS.hamburguer;
+        const activeSizes = product.sizes.filter(s => s.active);
+
+        const sizeRowsHtml = activeSizes.map(s => {
+          const key = `${product.id}_${s.size}`;
+          const qty = state.cart[key] || 0;
+          const activeClass = qty > 0 ? 'bg-amber-50/80 border-amber-300' : 'bg-cream/60 border-coffee-100';
+
+          return `
+            <div id="row-${key}" class="flex items-center justify-between gap-2 p-3 rounded-2xl border transition ${activeClass}">
+              <div class="min-w-0">
+                <div class="font-bold text-base text-coffee-900">${escapeHTML(s.label)}</div>
+                <div class="text-xs text-coffee-600">${escapeHTML(s.desc)} • <span class="font-semibold text-amber-700">${formatCurrency(unitPrice)}/un</span></div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Diminuir ${product.name} ${s.label}"
+                  onclick="updateItemQuantity('${product.id}', ${s.size}, -1)"
+                  class="w-12 h-12 rounded-xl bg-white hover:bg-coffee-100 active:scale-95 border border-coffee-200 text-coffee-900 font-extrabold text-xl flex items-center justify-center shadow-2xs transition select-none">
+                  −
+                </button>
+                <input id="qty-${key}" type="number" inputmode="numeric" min="0" max="9999" value="${qty}"
+                  aria-label="Quantidade ${product.name} ${s.label}"
+                  oninput="setItemQuantityDirect('${product.id}', ${s.size}, this.value)"
+                  onfocus="this.select()"
+                  class="w-14 h-12 text-center font-extrabold text-lg text-coffee-900 bg-white border border-coffee-200 rounded-xl focus:outline-none focus:border-amber-600" />
+                <button type="button" aria-label="Aumentar ${product.name} ${s.label}"
+                  onclick="updateItemQuantity('${product.id}', ${s.size}, 1)"
+                  class="w-12 h-12 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-extrabold text-xl flex items-center justify-center shadow-2xs transition select-none">
+                  +
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center shrink-0">
+                ${iconSvg}
+              </div>
+              <div>
+                <h2 class="text-lg font-extrabold text-coffee-900">${escapeHTML(product.name)}</h2>
+                <p class="text-xs text-coffee-600">${escapeHTML(product.subtitle)}</p>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${sizeRowsHtml.length > 0 ? sizeRowsHtml : '<p class="text-xs text-coffee-500">Nenhum tamanho disponível no momento.</p>'}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      return `
+        <form onsubmit="handleConfirmOrder(event)" class="space-y-5 animate-view">
+          <!-- Banner Informativo de Preço Único -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="text-xs sm:text-sm font-semibold text-coffee-900">Preço único para qualquer pão ou tamanho</span>
+            </div>
+            <span class="text-sm sm:text-base font-extrabold text-amber-700">${formatCurrency(unitPrice)} / un.</span>
+          </div>
+
+          <!-- Cards de Seleção de Pães -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${productCardsHtml}
+          </div>
+
+          <!-- Modalidade de Recebimento -->
+          <section class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100">
+            <h2 class="text-lg font-extrabold text-coffee-900 mb-1">Como deseja receber? *</h2>
+            <p class="text-xs text-coffee-600 mb-4">Escolha entre entrega no seu endereço ou retirada na padaria</p>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="setDeliveryMethod('delivery')"
+                class="min-h-[76px] p-3.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 text-center transition ${isDelivery ? 'border-amber-600 bg-amber-50/80 text-coffee-900 shadow-xs' : 'border-coffee-100 bg-cream/60 text-coffee-600 hover:border-coffee-200'}">
+                <div class="${isDelivery ? 'text-amber-600' : 'text-coffee-500'}">${ICONS.truck}</div>
+                <span class="font-extrabold text-sm">Entrega</span>
+              </button>
+
+              <button type="button" onclick="setDeliveryMethod('pickup')"
+                class="min-h-[76px] p-3.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 text-center transition ${!isDelivery ? 'border-emerald-600 bg-emerald-50/80 text-coffee-900 shadow-xs' : 'border-coffee-100 bg-cream/60 text-coffee-600 hover:border-coffee-200'}">
+                <div class="${!isDelivery ? 'text-emerald-600' : 'text-coffee-500'}">${ICONS.store}</div>
+                <span class="font-extrabold text-sm">Retirada no Local</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Forma de Pagamento (Obrigatória) -->
+          <section class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100">
+            <h2 class="text-lg font-extrabold text-coffee-900 mb-1">Forma de Pagamento *</h2>
+            <p class="text-xs text-coffee-600 mb-4">Selecione como será realizado o pagamento deste pedido</p>
+
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+              ${PAYMENT_METHODS.map(pm => {
+                const isSelected = state.orderForm.paymentMethod === pm.id;
+                return `
+                  <button type="button" onclick="setPaymentMethod('${pm.id}')"
+                    class="min-h-[82px] p-3 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 text-center transition active:scale-[0.98] ${isSelected ? 'border-amber-600 bg-amber-50/90 text-coffee-900 shadow-xs' : 'border-coffee-100 bg-cream/60 text-coffee-600 hover:border-coffee-200'}">
+                    <span class="text-2xl leading-none" aria-hidden="true">${pm.emoji}</span>
+                    <span class="font-extrabold text-sm mt-1">${escapeHTML(pm.label)}</span>
+                    <span class="text-[10px] font-medium ${isSelected ? 'text-amber-800' : 'text-coffee-500'} leading-tight">${escapeHTML(pm.desc)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${state.orderForm.paymentMethod === 'Pix' && settings.pixKey ? `
+              <div class="mt-3.5 p-3 rounded-2xl bg-teal-50/80 border border-teal-200 flex items-center justify-between gap-2">
+                <div class="text-xs text-teal-900 truncate">
+                  <span class="font-bold">Chave Pix da Padaria:</span> <span class="font-mono">${escapeHTML(settings.pixKey)}</span>
+                </div>
+                <button type="button" onclick="copyTextFallback('${escapeHTML(settings.pixKey)}')"
+                  class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shrink-0 transition">
+                  Copiar Pix
+                </button>
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- Dados do Cliente e Entrega -->
+          <section class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100 space-y-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-coffee-900">Dados do Pedido</h2>
+              <p class="text-xs text-coffee-600">Conferimos seus dados do último pedido para agilizar</p>
+            </div>
+
+            <div>
+              <label for="input-company" class="block text-sm font-bold text-coffee-800 mb-1.5">Nome da Empresa / Estabelecimento *</label>
+              <input id="input-company" type="text" required value="${escapeHTML(state.orderForm.companyName)}"
+                oninput="syncOrderFormField('companyName', this.value)"
+                placeholder="Ex: Burger Artesanal Ltda"
+                class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+            </div>
+
+            <div>
+              <label for="input-contact" class="block text-sm font-bold text-coffee-800 mb-1.5">Nome Completo do Responsável *</label>
+              <input id="input-contact" type="text" required value="${escapeHTML(state.orderForm.contactName)}"
+                oninput="syncOrderFormField('contactName', this.value)"
+                placeholder="Ex: Carlos Silva"
+                class="w-full min-h-[50px] px-4 rounded-2xl bg-cream border border-coffee-200 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+            </div>
+
+            <!-- Campo de Endereço: Visível e Obrigatório APENAS quando 'Entrega' está ativo -->
+            ${isDelivery ? `
+              <div class="animate-view space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="input-address" class="block text-sm font-bold text-coffee-800">Endereço de Entrega *</label>
+                  ${!state.orderForm.isEditingAddress && state.orderForm.address.trim() ? `
+                    <button type="button" onclick="toggleAddressEditor(true)"
+                      class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+                      </svg>
+                      <span>Alterar Endereço</span>
+                    </button>
+                  ` : ''}
+                </div>
+
+                ${!state.orderForm.isEditingAddress && state.orderForm.address.trim() ? `
+                  <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/90 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                        <span>📍 Endereço Cadastrado (Preenchido Automaticamente)</span>
+                      </div>
+                      <div class="text-sm font-bold text-coffee-900 mt-1 break-words">
+                        ${escapeHTML(state.orderForm.address)}
+                      </div>
+                    </div>
+                  </div>
+                  <input id="input-address" type="hidden" value="${escapeHTML(state.orderForm.address)}" />
+                ` : `
+                  <div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-300 space-y-3">
+                    <input id="input-address" type="text" required value="${escapeHTML(state.orderForm.address)}"
+                      oninput="syncOrderFormField('address', this.value)"
+                      placeholder="Rua, número, bairro e ponto de referência"
+                      class="w-full min-h-[50px] px-4 rounded-2xl bg-white border border-amber-300 text-coffee-900 font-medium focus:outline-none focus:border-amber-600 transition" />
+
+                    <label class="flex items-center gap-2.5 text-xs font-semibold text-coffee-800 cursor-pointer select-none">
+                      <input type="checkbox" ${state.orderForm.saveAddressToProfile ? 'checked' : ''}
+                        onchange="state.orderForm.saveAddressToProfile = this.checked;"
+                        class="w-4 h-4 rounded accent-amber-600" />
+                      <span>Salvar este novo endereço como padrão na minha conta</span>
+                    </label>
+
+                    <div class="flex items-center justify-end gap-2">
+                      ${state.currentUser && state.currentUser.address && state.currentUser.address.trim() ? `
+                        <button type="button" onclick="state.orderForm.address = state.currentUser.address; toggleAddressEditor(false);"
+                          class="min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-coffee-100 border border-coffee-200 text-coffee-700 text-xs font-bold transition">
+                          Cancelar
+                        </button>
+                      ` : ''}
+                      <button type="button" onclick="confirmAddressChange()"
+                        class="min-h-[40px] px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-2xs transition">
+                        Confirmar Endereço
+                      </button>
+                    </div>
+                  </div>
+                `}
+              </div>
+            ` : `
+              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span><strong>Retirada no Balcão:</strong> Não é necessário informar endereço de entrega.</span>
+              </div>
+            `}
+          </section>
+
+          <!-- Card de Resumo Total + Botão Confirmar Pedido -->
+          <section class="bg-coffee-900 text-white rounded-3xl p-5 shadow-glide-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-coffee-200 font-bold">Resumo do Pedido</div>
+                <div id="summary-total-units" class="text-sm font-semibold text-amber-200 mt-0.5">
+                  ${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'}
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-coffee-200">Valor Total</div>
+                <div id="summary-total-amount" class="text-2xl sm:text-3xl font-extrabold text-amber-400">
+                  ${formatCurrency(totalAmount)}
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-confirm-order" type="submit"
+              class="w-full min-h-[54px] bg-amber-600 hover:bg-amber-500 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg rounded-2xl shadow-lg flex items-center justify-center gap-2 transition ${totalUnits === 0 ? 'opacity-70' : ''}">
+              <span>Confirmar Pedido</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </section>
+        </form>
+      `;
+    }
+
+    function renderClientHistoryTab() {
+      const myOrders = getOrders().filter(o => o.userId === state.currentUser.id);
+
+      if (myOrders.length === 0) {
+        return `
+          <div class="bg-white rounded-3xl p-8 text-center shadow-glide border border-coffee-100 animate-view">
+            <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3">
+              ${ICONS.logo}
+            </div>
+            <h2 class="text-lg font-extrabold text-coffee-900">Nenhum pedido realizado ainda</h2>
+            <p class="text-sm text-coffee-600 mt-1 mb-5">Faça seu primeiro pedido de pães artesanais agora mesmo.</p>
+            <button type="button" onclick="state.clientTab='new-order'; render();"
+              class="min-h-[48px] px-6 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-2xl transition">
+              Fazer Primeiro Pedido
+            </button>
+          </div>
+        `;
+      }
+
+      const cardsHtml = myOrders.map(order => {
+        const isDelivery = order.deliveryMethod === 'delivery';
+        const itemsList = order.items.map(i => `
+          <li class="flex justify-between items-center text-sm py-1">
+            <span class="text-coffee-800"><strong class="text-coffee-900">${i.quantity}x</strong> ${escapeHTML(i.productName)} <span class="text-xs font-semibold text-coffee-600">(Tam. ${i.size})</span></span>
+            <span class="font-semibold text-coffee-700">${formatCurrency(i.quantity * i.unitPrice)}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-coffee-100">
+              <div>
+                <span class="text-xs font-extrabold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg">${escapeHTML(order.id)}</span>
+                <span class="text-xs font-medium text-coffee-600 ml-2">${formatDateTime(order.createdAt)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${getPaymentStatusBadgeHTML(order.paymentStatus)}
+                ${getPaymentMethodBadgeHTML(order.paymentMethod)}
+                ${isDelivery
+                  ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">Entrega</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">Retirada</span>`
+                }
+              </div>
+            </div>
+
+            <ul class="my-3 divide-y divide-coffee-100/60">
+              ${itemsList}
+            </ul>
+
+            <div class="bg-cream rounded-2xl p-3 text-xs text-coffee-700 mb-4">
+              <div><strong>Empresa:</strong> ${escapeHTML(order.companyName)} (${escapeHTML(order.contactName)})</div>
+              <div class="mt-1">
+                ${isDelivery
+                  ? `<strong>Endereço:</strong> ${escapeHTML(order.address)}`
+                  : `<strong>Modalidade:</strong> Retirada no balcão da panificadora`
+                }
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-coffee-500">Total (${order.totalUnits} un.)</div>
+                <div class="text-xl font-extrabold text-coffee-900">${formatCurrency(order.totalAmount)}</div>
+              </div>
+
+              <button type="button" onclick="handleRepeatOrder('${escapeHTML(order.id)}')"
+                class="min-h-[46px] px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-sm flex items-center gap-2 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <span>Repetir Pedido</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-4 animate-view">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-xl font-extrabold text-coffee-900">Meus Pedidos</h2>
+            <span class="text-xs font-bold text-coffee-600 bg-white px-3 py-1.5 rounded-full border border-coffee-100">${myOrders.length} ${myOrders.length === 1 ? 'pedido' : 'pedidos'}</span>
+          </div>
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function renderClientWhatsAppButton() {
+      const waUrl = buildClientWhatsAppUrl();
+      if (!waUrl) {
+        return `
+          <button id="client-whatsapp-fab" type="button" onclick="handleWhatsAppMissingAlert()"
+            aria-label="Falar com a panificadora no WhatsApp"
+            title="Falar com a panificadora no WhatsApp"
+            class="whatsapp-fab fixed right-4 sm:right-6 z-40 w-14 h-14 sm:w-auto sm:px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] active:scale-95 text-white flex items-center justify-center gap-2 transition no-print">
+            ${ICONS.whatsapp}
+            <span class="hidden sm:inline text-xs font-extrabold tracking-tight">WhatsApp</span>
+          </button>
+        `;
+      }
+
+      return `
+        <a id="client-whatsapp-fab" href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer"
+          aria-label="Falar com a panificadora no WhatsApp"
+          title="Falar com a panificadora no WhatsApp"
+          class="whatsapp-fab fixed right-4 sm:right-6 z-40 w-14 h-14 sm:w-auto sm:px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] active:scale-95 text-white flex items-center justify-center gap-2 transition no-print">
+          ${ICONS.whatsapp}
+          <span class="hidden sm:inline text-xs font-extrabold tracking-tight">Falar no WhatsApp</span>
+        </a>
+      `;
+    }
+
+    function renderClientView() {
+      const isNewOrder = state.clientTab === 'new-order';
+
+      return `
+        ${renderHeader(state.currentUser.companyName || state.currentUser.name, false)}
+
+        <main class="flex-1 w-full max-w-4xl mx-auto px-4 pt-5 pb-safe">
+          ${isNewOrder ? renderClientNewOrderTab() : renderClientHistoryTab()}
+        </main>
+
+        <!-- Botão Flutuante Oficial do WhatsApp -->
+        ${renderClientWhatsAppButton()}
+
+        <!-- Barra de Navegação Inferior Fixa Estilo App Nativo -->
+        <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-coffee-100 shadow-bottom-bar bottom-nav-safe no-print">
+          <div class="max-w-md mx-auto grid grid-cols-2 h-16 px-3 gap-2 items-center">
+            <button type="button" onclick="state.clientTab='new-order'; render(); window.scrollTo({top:0, behavior:'smooth'});"
+              class="h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition ${isNewOrder ? 'bg-amber-100/80 text-amber-800 font-extrabold' : 'text-coffee-500 hover:text-coffee-800 font-semibold'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span class="text-xs">Novo Pedido</span>
+            </button>
+
+            <button type="button" onclick="state.clientTab='my-orders'; render(); window.scrollTo({top:0, behavior:'smooth'});"
+              class="h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition ${!isNewOrder ? 'bg-amber-100/80 text-amber-800 font-extrabold' : 'text-coffee-500 hover:text-coffee-800 font-semibold'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+              </svg>
+              <span class="text-xs">Meus Pedidos</span>
+            </button>
+          </div>
+        </nav>
+      `;
+    }
+
+    // ============================================================================
+    // VISÃO DO ADMINISTRADOR — 3 ABAS DEDICADAS
+    // ============================================================================
+
+    // ABA 1: PEDIDOS & FORNADA (COM CONTROLE DE STATUS DE PAGAMENTO: PENDENTE / PAGO)
+    function renderAdminOrdersTab() {
+      const allOrders = getOrders();
+      const filteredOrders = getFilteredAdminOrders();
+      const productionSummary = getProductionSummary(filteredOrders);
+
+      const totalOrdersCount = filteredOrders.length;
+      const totalBreadsCount = filteredOrders.reduce((acc, o) => acc + (o.totalUnits || 0), 0);
+      const totalRevenue = filteredOrders.reduce((acc, o) => acc + (o.totalAmount || 0), 0);
+
+      const allUsers = getUsers().filter(u => u.role === 'client');
+      const companiesSet = new Set([
+        ...allUsers.map(u => u.companyName).filter(Boolean),
+        ...allOrders.map(o => o.companyName).filter(Boolean)
+      ]);
+      const companiesList = Array.from(companiesSet).sort((a, b) => a.localeCompare(b));
+
+      const periodPills = [
+        { id: 'all', label: 'Todos' },
+        { id: 'today', label: 'Hoje' },
+        { id: 'week', label: 'Esta Semana' },
+        { id: 'month', label: 'Este Mês' },
+        { id: 'year', label: 'Este Ano' },
+      ];
+
+      return `
+        <div class="space-y-5 animate-view">
+          <!-- Cabeçalho exclusivo para Impressão -->
+          <div class="hidden print-only p-4 border-b border-gray-300 mb-4">
+            <h1 class="text-xl font-bold">Pão & Arte B2B — Relatório de Pedidos e Pagamentos</h1>
+            <p class="text-xs text-gray-600 mt-1">
+              Emitido em ${formatDateTime(new Date().toISOString())} • Total: ${totalOrdersCount} pedidos | ${totalBreadsCount} pães | ${formatCurrency(totalRevenue)}
+            </p>
+          </div>
+
+          <!-- 3 Cards de KPIs no Topo -->
+          <section class="grid grid-cols-3 gap-2.5 sm:gap-4">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-glide border border-coffee-100 print-card">
+              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-coffee-500">Pedidos</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-coffee-900 mt-1">${totalOrdersCount}</div>
+              <div class="text-[11px] text-coffee-600 mt-0.5 hidden sm:block">No filtro atual</div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-glide border border-coffee-100 print-card">
+              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-coffee-500">Total de Pães</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">${totalBreadsCount}</div>
+              <div class="text-[11px] text-coffee-600 mt-0.5 hidden sm:block">Unidades vendidas</div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-glide border border-coffee-100 print-card">
+              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-coffee-500">Faturamento</div>
+              <div class="text-lg sm:text-3xl font-extrabold text-emerald-700 mt-1 truncate">${formatCurrency(totalRevenue)}</div>
+              <div class="text-[11px] text-coffee-600 mt-0.5 hidden sm:block">Receita bruta</div>
+            </div>
+          </section>
+
+          <!-- Card Destacado: Resumo Consolidado da Fornada -->
+          <section class="bg-white rounded-3xl p-5 shadow-glide border border-amber-200/80 print-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-coffee-900 flex items-center gap-2">
+                  <span>🔥</span>
+                  <span>Resumo Consolidado da Fornada</span>
+                </h2>
+                <p class="text-xs text-coffee-600">Total exato de pães por tipo e tamanho no filtro atual</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">${totalBreadsCount} unidades</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-3">
+              ${productionSummary.map(item => `
+                <div class="p-3 rounded-2xl border ${item.totalQuantity > 0 ? 'bg-amber-50/90 border-amber-300' : 'bg-cream/60 border-coffee-100 opacity-55'}">
+                  <div class="text-xs font-extrabold text-coffee-900 truncate">${escapeHTML(item.productName)}</div>
+                  <div class="text-[11px] font-semibold text-coffee-600">Tam. ${item.size}</div>
+                  <div class="text-xl font-extrabold text-amber-700 mt-1">${item.totalQuantity} <span class="text-[11px] font-bold text-coffee-600">un.</span></div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Painel de Filtros Combinados -->
+          <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-glide border border-coffee-100 space-y-4 no-print">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-coffee-900 flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" />
+                </svg>
+                <span>Filtros do Relatório</span>
+              </h2>
+              <button type="button" onclick="clearAdminFilters()" class="text-xs font-bold text-amber-700 hover:underline px-2 py-1">
+                Limpar Filtros
+              </button>
+            </div>
+
+            <!-- Pills de Período -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${periodPills.map(p => {
+                const active = state.adminFilters.period === p.id && !state.adminFilters.specificDate;
+                return `
+                  <button type="button" onclick="setAdminFilter('period', '${p.id}')"
+                    class="min-h-[40px] px-4 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? 'bg-amber-600 text-white shadow-xs' : 'bg-cream text-coffee-700 hover:bg-coffee-100 border border-coffee-200/70'}">
+                    ${p.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Grid de Filtros Específicos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <!-- Data Específica -->
+              <div>
+                <label class="block text-xs font-bold text-coffee-700 mb-1">Data Específica</label>
+                <div class="flex gap-1.5">
+                  <input type="date" value="${escapeHTML(state.adminFilters.specificDate)}"
+                    onchange="setAdminFilter('specificDate', this.value)"
+                    class="w-full min-h-[44px] px-3 rounded-xl bg-cream border border-coffee-200 text-xs font-semibold text-coffee-900 focus:outline-none focus:border-amber-600" />
+                  ${state.adminFilters.specificDate ? `
+                    <button type="button" onclick="setAdminFilter('specificDate', '')" title="Limpar data"
+                      class="px-3 rounded-xl bg-coffee-100 hover:bg-coffee-200 text-coffee-800 text-xs font-bold">
+                      ✕
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Empresa / Cliente -->
+              <div>
+                <label class="block text-xs font-bold text-coffee-700 mb-1">Cliente / Empresa</label>
+                <select onchange="setAdminFilter('company', this.value)"
+                  class="w-full min-h-[44px] px-3 rounded-xl bg-cream border border-coffee-200 text-xs font-semibold text-coffee-900 focus:outline-none focus:border-amber-600">
+                  <option value="all" ${state.adminFilters.company === 'all' ? 'selected' : ''}>Todas as Empresas</option>
+                  ${companiesList.map(comp => `
+                    <option value="${escapeHTML(comp)}" ${state.adminFilters.company === comp ? 'selected' : ''}>${escapeHTML(comp)}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <!-- Modalidade -->
+              <div>
+                <label class="block text-xs font-bold text-coffee-700 mb-1">Modalidade</label>
+                <select onchange="setAdminFilter('deliveryMethod', this.value)"
+                  class="w-full min-h-[44px] px-3 rounded-xl bg-cream border border-coffee-200 text-xs font-semibold text-coffee-900 focus:outline-none focus:border-amber-600">
+                  <option value="all" ${state.adminFilters.deliveryMethod === 'all' ? 'selected' : ''}>Entrega e Retirada</option>
+                  <option value="delivery" ${state.adminFilters.deliveryMethod === 'delivery' ? 'selected' : ''}>Apenas Entrega</option>
+                  <option value="pickup" ${state.adminFilters.deliveryMethod === 'pickup' ? 'selected' : ''}>Apenas Retirada</option>
+                </select>
+              </div>
+
+              <!-- Forma de Pagamento -->
+              <div>
+                <label class="block text-xs font-bold text-coffee-700 mb-1">Forma de Pagamento</label>
+                <select onchange="setAdminFilter('paymentMethod', this.value)"
+                  class="w-full min-h-[44px] px-3 rounded-xl bg-cream border border-coffee-200 text-xs font-semibold text-coffee-900 focus:outline-none focus:border-amber-600">
+                  <option value="all" ${state.adminFilters.paymentMethod === 'all' ? 'selected' : ''}>Todos Pagamentos</option>
+                  <option value="Pix" ${state.adminFilters.paymentMethod === 'Pix' ? 'selected' : ''}>💠 Pix</option>
+                  <option value="Dinheiro" ${state.adminFilters.paymentMethod === 'Dinheiro' ? 'selected' : ''}>💵 Dinheiro</option>
+                  <option value="Cartão" ${state.adminFilters.paymentMethod === 'Cartão' ? 'selected' : ''}>💳 Cartão</option>
+                </select>
+              </div>
+
+              <!-- Status do Pagamento (Pendente / Pago) -->
+              <div>
+                <label class="block text-xs font-bold text-coffee-700 mb-1">Status do Pagamento</label>
+                <select onchange="setAdminFilter('paymentStatus', this.value)"
+                  class="w-full min-h-[44px] px-3 rounded-xl bg-cream border border-coffee-200 text-xs font-semibold text-coffee-900 focus:outline-none focus:border-amber-600">
+                  <option value="all" ${state.adminFilters.paymentStatus === 'all' ? 'selected' : ''}>Pendentes e Pagos</option>
+                  <option value="pending" ${state.adminFilters.paymentStatus === 'pending' ? 'selected' : ''}>⏳ Pendente</option>
+                  <option value="paid" ${state.adminFilters.paymentStatus === 'paid' ? 'selected' : ''}>✅ Pago</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Botões de Exportação e Impressão -->
+            <div class="pt-2 border-t border-coffee-100 grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="exportFilteredOrdersCSV()"
+                class="min-h-[46px] px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Exportar CSV (Excel)</span>
+              </button>
+
+              <button type="button" onclick="printReport()"
+                class="min-h-[46px] px-4 rounded-2xl bg-coffee-900 hover:bg-coffee-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                </svg>
+                <span>Imprimir Relatório</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Lista / Tabela Detalhada de Pedidos Filtrados -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="text-lg font-extrabold text-coffee-900">Pedidos & Controle de Pagamento</h2>
+              <span class="text-xs font-bold text-coffee-600">${filteredOrders.length} ${filteredOrders.length === 1 ? 'registro' : 'registros'}</span>
+            </div>
+
+            ${filteredOrders.length === 0 ? `
+              <div class="bg-white rounded-3xl p-8 text-center shadow-glide border border-coffee-100">
+                <p class="text-base font-bold text-coffee-800">Nenhum pedido encontrado</p>
+                <p class="text-xs text-coffee-600 mt-1">Tente ajustar os filtros de período, cliente, pagamento ou status.</p>
+              </div>
+            ` : `
+              <!-- Visualização em Cards no Mobile -->
+              <div class="grid grid-cols-1 gap-3 md:hidden">
+                ${filteredOrders.map(order => {
+                  const isDelivery = order.deliveryMethod === 'delivery';
+                  const itemsSummary = order.items.map(i => `${i.quantity}x ${i.productName} (Tam ${i.size})`).join(', ');
+                  const isPaid = order.paymentStatus === 'paid';
+
+                  return `
+                    <article class="bg-white rounded-3xl p-4 shadow-glide border border-coffee-100 space-y-3 print-card">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span class="text-xs font-extrabold text-amber-700">${escapeHTML(order.id)}</span>
+                          <span class="text-xs text-coffee-500 ml-1.5">${formatDateTime(order.createdAt)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${getPaymentMethodBadgeHTML(order.paymentMethod)}
+                          ${isDelivery
+                            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">Entrega</span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-900">Retirada</span>`
+                          }
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="font-extrabold text-base text-coffee-900">${escapeHTML(order.companyName)}</div>
+                        <div class="text-xs text-coffee-600">Resp.: ${escapeHTML(order.contactName)}</div>
+                      </div>
+
+                      <div class="bg-cream rounded-xl p-2.5 text-xs text-coffee-800 font-medium">
+                        ${escapeHTML(itemsSummary)}
+                      </div>
+
+                      <div class="text-xs text-coffee-600">
+                        ${isDelivery
+                          ? `<span class="font-semibold text-coffee-800">Endereço:</span> ${escapeHTML(order.address)}`
+                          : `<span class="font-semibold text-emerald-800">Retirada no Balcão</span>`
+                        }
+                      </div>
+
+                      <!-- Controle Interativo de Status do Pagamento + Total + Excluir no Mobile -->
+                      <div class="pt-2.5 border-t border-coffee-100 flex items-end justify-between gap-2 no-print">
+                        <div class="flex-1">
+                          <div class="text-[10px] font-extrabold uppercase text-coffee-500 mb-1">Status do Pagamento</div>
+                          <div class="grid grid-cols-2 gap-1.5 p-1 bg-cream rounded-xl border border-coffee-200/80">
+                            <button type="button" onclick="handleAdminSetPaymentStatus('${escapeHTML(order.id)}', 'pending')"
+                              class="min-h-[36px] px-2 rounded-lg text-xs font-extrabold transition ${!isPaid ? 'bg-amber-500 text-white shadow-2xs' : 'text-coffee-600 hover:text-coffee-900'}">
+                              Pendente
+                            </button>
+                            <button type="button" onclick="handleAdminSetPaymentStatus('${escapeHTML(order.id)}', 'paid')"
+                              class="min-h-[36px] px-2 rounded-lg text-xs font-extrabold transition ${isPaid ? 'bg-emerald-600 text-white shadow-2xs' : 'text-coffee-600 hover:text-coffee-900'}">
+                              Pago
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="text-right shrink-0 pl-1">
+                          <div class="text-[10px] font-bold uppercase text-coffee-500">Total</div>
+                          <div class="text-base font-extrabold text-coffee-900">${formatCurrency(order.totalAmount)}</div>
+                        </div>
+
+                        <button type="button" onclick="openDeleteOrderModal('${escapeHTML(order.id)}')" title="Excluir pedido"
+                          class="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center shrink-0 transition">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Visualização em Tabela Limpa no Desktop e Impressão -->
+              <div class="hidden md:block bg-white rounded-3xl shadow-glide border border-coffee-100 overflow-hidden print-card">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-cream border-b border-coffee-100 text-[11px] font-extrabold uppercase tracking-wider text-coffee-600">
+                        <th class="py-3.5 px-4">Data / Cód.</th>
+                        <th class="py-3.5 px-4">Empresa / Responsável</th>
+                        <th class="py-3.5 px-4">Modalidade & Local</th>
+                        <th class="py-3.5 px-4">Detalhes dos Pães</th>
+                        <th class="py-3.5 px-4">Forma Pagto.</th>
+                        <th class="py-3.5 px-4">Status Pagamento</th>
+                        <th class="py-3.5 px-4 text-right">Total</th>
+                        <th class="py-3.5 px-3 text-center no-print">Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-coffee-100 text-sm">
+                      ${filteredOrders.map(order => {
+                        const isDelivery = order.deliveryMethod === 'delivery';
+                        const itemsSummary = order.items.map(i => `${i.quantity}x ${i.productName} (Tam ${i.size})`).join(', ');
+                        const isPaid = order.paymentStatus === 'paid';
+
+                        return `
+                          <tr class="hover:bg-cream/50 transition">
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                              <div class="font-bold text-amber-700 text-xs">${escapeHTML(order.id)}</div>
+                              <div class="text-xs text-coffee-600">${formatDateTime(order.createdAt)}</div>
+                            </td>
+                            <td class="py-3.5 px-4 align-top">
+                              <div class="font-bold text-coffee-900">${escapeHTML(order.companyName)}</div>
+                              <div class="text-xs text-coffee-600">${escapeHTML(order.contactName)}</div>
+                            </td>
+                            <td class="py-3.5 px-4 align-top max-w-[190px]">
+                              <div>
+                                ${isDelivery
+                                  ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">Entrega</span>`
+                                  : `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">Retirada</span>`
+                                }
+                              </div>
+                              <div class="text-xs text-coffee-700 mt-1">
+                                ${isDelivery ? escapeHTML(order.address) : 'Retirada no Balcão'}
+                              </div>
+                            </td>
+                            <td class="py-3.5 px-4 text-xs font-medium text-coffee-900 align-top">
+                              ${escapeHTML(itemsSummary)}
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                              ${getPaymentMethodBadgeHTML(order.paymentMethod)}
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                              <div class="no-print inline-flex p-1 rounded-xl bg-cream border border-coffee-200/80 gap-1">
+                                <button type="button" onclick="handleAdminSetPaymentStatus('${escapeHTML(order.id)}', 'pending')"
+                                  class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition ${!isPaid ? 'bg-amber-500 text-white shadow-2xs' : 'text-coffee-600 hover:text-coffee-900'}">
+                                  Pendente
+                                </button>
+                                <button type="button" onclick="handleAdminSetPaymentStatus('${escapeHTML(order.id)}', 'paid')"
+                                  class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition ${isPaid ? 'bg-emerald-600 text-white shadow-2xs' : 'text-coffee-600 hover:text-coffee-900'}">
+                                  Pago
+                                </button>
+                              </div>
+                              <div class="hidden print-only">
+                                ${getPaymentStatusBadgeHTML(order.paymentStatus)}
+                              </div>
+                            </td>
+                            <td class="py-3.5 px-4 text-right font-extrabold text-coffee-900 whitespace-nowrap align-top">
+                              ${formatCurrency(order.totalAmount)}
+                            </td>
+                            <td class="py-3.5 px-3 text-center align-top no-print">
+                              <button type="button" onclick="openDeleteOrderModal('${escapeHTML(order.id)}')" title="Excluir pedido"
+                                class="w-9 h-9 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                                </svg>
+                              </button>
+                            </td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    // ABA 2: CLIENTES B2B
+    function renderAdminClientsTab() {
+      const clients = getUsers().filter(u => u.role === 'client');
+      const allOrders = getOrders();
+      const q = state.clientSearchQuery.trim().toLowerCase();
+
+      const filteredClients = clients.filter(c => {
+        if (!q) return true;
+        return (
+          (c.companyName || '').toLowerCase().includes(q) ||
+          (c.name || '').toLowerCase().includes(q) ||
+          (c.email || '').toLowerCase().includes(q)
+        );
+      });
+
+      return `
+        <div class="space-y-5 animate-view">
+          <!-- Cabeçalho + Botão Novo Cliente B2B -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-coffee-900">Clientes B2B Cadastrados</h2>
+              <p class="text-xs text-coffee-600">Gerencie parceiros recorrentes, endereços e acompanhe o volume comprado</p>
+            </div>
+            <button type="button" onclick="openClientFormModal(null)"
+              class="min-h-[48px] px-5 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-extrabold text-sm flex items-center gap-2 shadow-glide transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>Novo Cliente B2B</span>
+            </button>
+          </div>
+
+          <!-- Busca Rápida -->
+          <div class="bg-white rounded-3xl p-4 shadow-glide border border-coffee-100">
+            <div class="relative flex items-center">
+              <svg class="w-5 h-5 text-coffee-400 absolute left-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input type="text" value="${escapeHTML(state.clientSearchQuery)}"
+                oninput="state.clientSearchQuery = this.value; render();"
+                placeholder="Buscar por empresa, responsável ou e-mail..."
+                class="w-full min-h-[48px] pl-11 pr-4 rounded-2xl bg-cream border border-coffee-200 text-sm font-medium text-coffee-900 focus:outline-none focus:border-amber-600 focus:bg-white transition" />
+            </div>
+          </div>
+
+          <!-- Lista de Cards de Clientes -->
+          ${filteredClients.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center shadow-glide border border-coffee-100">
+              <p class="text-base font-bold text-coffee-800">Nenhum cliente B2B encontrado</p>
+              <p class="text-xs text-coffee-600 mt-1">Cadastre um novo cliente usando o botão acima.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filteredClients.map(cli => {
+                const cliOrders = allOrders.filter(o => o.userId === cli.id || o.companyName === cli.companyName);
+                const ordersCount = cliOrders.length;
+                const breadsTotal = cliOrders.reduce((acc, o) => acc + (o.totalUnits || 0), 0);
+                const spentTotal = cliOrders.reduce((acc, o) => acc + (o.totalAmount || 0), 0);
+
+                return `
+                  <article class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100 flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <h3 class="text-lg font-extrabold text-coffee-900">${escapeHTML(cli.companyName)}</h3>
+                          <p class="text-xs font-semibold text-coffee-600">Responsável: ${escapeHTML(cli.name)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold shrink-0">
+                          ${ordersCount} ${ordersCount === 1 ? 'pedido' : 'pedidos'}
+                        </span>
+                      </div>
+
+                      <div class="mt-3 space-y-1 text-xs text-coffee-700 bg-cream rounded-2xl p-3">
+                        <div><strong>Login:</strong> ${escapeHTML(cli.email)} <span class="text-coffee-500">(Senha: ${escapeHTML(cli.password)})</span></div>
+                        ${cli.phone ? `<div><strong>Contato:</strong> ${escapeHTML(cli.phone)}</div>` : ''}
+                        <div><strong>Endereço:</strong> ${cli.address ? escapeHTML(cli.address) : '<span class="text-coffee-400 italic">Não informado</span>'}</div>
+                      </div>
+
+                      <!-- Métricas de Recorrência do Cliente -->
+                      <div class="mt-3 grid grid-cols-2 gap-2.5">
+                        <div class="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                          <div class="text-[10px] font-bold uppercase text-coffee-600">Volume Comprado</div>
+                          <div class="text-base font-extrabold text-amber-800">${breadsTotal} pães</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+                          <div class="text-[10px] font-bold uppercase text-coffee-600">Total Faturado</div>
+                          <div class="text-base font-extrabold text-emerald-800">${formatCurrency(spentTotal)}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-coffee-100 flex items-center justify-end gap-2">
+                      <button type="button" onclick="openClientFormModal('${escapeHTML(cli.id)}')"
+                        class="min-h-[42px] px-4 rounded-xl bg-cream hover:bg-amber-50 text-coffee-900 hover:text-amber-800 border border-coffee-200 text-xs font-bold transition">
+                        Editar Dados
+                      </button>
+                      <button type="button" onclick="openDeleteClientModal('${escapeHTML(cli.id)}', '${escapeHTML(cli.companyName)}')"
+                        class="min-h-[42px] px-3.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+                        Remover
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // ABA 3: CATÁLOGO & CONFIGURAÇÕES (WHATSAPP, PREÇO UNITÁRIO, PIX E PRODUTOS)
+    function renderAdminCatalogTab() {
+      const settings = getSettings();
+      const formattedWa = formatPhoneDisplay(settings.whatsappNumber);
+      const waNormalized = normalizeWhatsAppDigits(settings.whatsappNumber);
+
+      return `
+        <div class="space-y-5 animate-view">
+          <div>
+            <h2 class="text-xl font-extrabold text-coffee-900">Catálogo, WhatsApp & Preços</h2>
+            <p class="text-xs text-coffee-600">As alterações salvas aqui atualizam imediatamente o aplicativo dos clientes</p>
+          </div>
+
+          <!-- Card de WhatsApp, Preço Unitário e Chave Pix -->
+          <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-glide border border-coffee-100">
+            <h3 class="text-base font-extrabold text-coffee-900 mb-4">Atendimento WhatsApp & Valores da Panificadora</h3>
+
+            <form onsubmit="handleSaveGeneralSettings(event)" class="space-y-4">
+              <!-- Destaque para Configuração do Número do WhatsApp -->
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <label for="cfg-whatsapp-number" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                  <span class="text-emerald-600">${ICONS.whatsapp.replace('w-7 h-7', 'w-4 h-4')}</span>
+                  <span>Número do WhatsApp de Atendimento (Botão Flutuante do Cliente)</span>
+                </label>
+                <input id="cfg-whatsapp-number" type="tel" value="${escapeHTML(settings.whatsappNumber || '')}"
+                  placeholder="Ex: 5515999990001 ou 15999990001 (DDD + Número)"
+                  class="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-emerald-300 text-base font-extrabold text-coffee-900 focus:outline-none focus:border-emerald-600" />
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-900">
+                  <span>Número ativo no botão do cliente: <strong>${escapeHTML(formattedWa)}</strong></span>
+                  ${waNormalized ? `
+                    <a href="https://wa.me/${escapeHTML(waNormalized)}" target="_blank" rel="noopener noreferrer"
+                      class="font-extrabold text-emerald-700 hover:underline">
+                      Testar link wa.me ↗
+                    </a>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cfg-bakery-name" class="block text-xs font-bold text-coffee-800 mb-1.5">Nome da Panificadora</label>
+                  <input id="cfg-bakery-name" type="text" required value="${escapeHTML(settings.bakeryName)}"
+                    class="w-full min-h-[48px] px-4 rounded-2xl bg-cream border border-coffee-200 text-sm font-bold text-coffee-900 focus:outline-none focus:border-amber-600" />
+                </div>
+
+                <div>
+                  <label for="cfg-unit-price" class="block text-xs font-bold text-coffee-800 mb-1.5">Preço Unitário Padrão (R$) *</label>
+                  <input id="cfg-unit-price" type="number" step="0.01" min="0.10" required value="${Number(settings.unitPrice).toFixed(2)}"
+                    class="w-full min-h-[48px] px-4 rounded-2xl bg-amber-50/60 border border-amber-300 text-base font-extrabold text-amber-900 focus:outline-none focus:border-amber-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="cfg-pix-key" class="block text-xs font-bold text-coffee-800 mb-1.5">Chave Pix da Panificadora (exibida ao cliente no pagamento Pix)</label>
+                <input id="cfg-pix-key" type="text" value="${escapeHTML(settings.pixKey || '')}" placeholder="CNPJ, E-mail, Telefone ou Chave Aleatória"
+                  class="w-full min-h-[48px] px-4 rounded-2xl bg-cream border border-coffee-200 text-sm font-mono text-coffee-900 focus:outline-none focus:border-amber-600" />
+              </div>
+
+              <div class="pt-1">
+                <button type="submit" class="w-full sm:w-auto min-h-[50px] px-7 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-glide transition">
+                  Salvar Configurações
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Controle de Disponibilidade de Produtos e Tamanhos -->
+          <section class="space-y-3">
+            <h3 class="text-base font-extrabold text-coffee-900 px-1">Disponibilidade de Produtos & Tamanhos</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${settings.catalog.map(prod => `
+                <div class="bg-white rounded-3xl p-5 shadow-glide border border-coffee-100 space-y-4">
+                  <div class="flex items-center justify-between gap-3 pb-3 border-b border-coffee-100">
+                    <div>
+                      <div class="font-extrabold text-base text-coffee-900">${escapeHTML(prod.name)}</div>
+                      <div class="text-xs text-coffee-600">${escapeHTML(prod.subtitle)}</div>
+                    </div>
+
+                    <button type="button" onclick="toggleCatalogProductActive('${escapeHTML(prod.id)}')"
+                      class="min-h-[40px] px-3.5 rounded-full text-xs font-extrabold transition ${prod.active ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-200'}">
+                      ${prod.active ? '● Ativo' : '○ Pausado'}
+                    </button>
+                  </div>
+
+                  <div class="space-y-2">
+                    ${prod.sizes.map(s => `
+                      <div class="flex items-center justify-between p-3 rounded-2xl bg-cream border border-coffee-100">
+                        <div>
+                          <span class="font-bold text-sm text-coffee-900">${escapeHTML(s.label)}</span>
+                          <span class="text-xs text-coffee-600 ml-1.5">(${escapeHTML(s.desc)})</span>
+                        </div>
+
+                        <button type="button" onclick="toggleCatalogSizeActive('${escapeHTML(prod.id)}', ${s.size})"
+                          class="min-h-[36px] px-3 rounded-xl text-xs font-bold transition ${s.active && prod.active ? 'bg-amber-600 text-white' : 'bg-coffee-200 text-coffee-700'}">
+                          ${s.active ? 'Disponível' : 'Indisponível'}
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAdminView() {
+      const tab = state.adminTab;
+
+      let contentHtml = '';
+      if (tab === 'clients') {
+        contentHtml = renderAdminClientsTab();
+      } else if (tab === 'catalog') {
+        contentHtml = renderAdminCatalogTab();
+      } else {
+        contentHtml = renderAdminOrdersTab();
+      }
+
+      return `
+        ${renderHeader(state.currentUser.name || 'Gestão da Panificadora', true)}
+
+        <main class="flex-1 w-full max-w-5xl mx-auto px-4 pt-5 pb-safe print-container">
+          ${contentHtml}
+        </main>
+
+        <!-- Barra de Navegação Inferior Fixa Estilo App Nativo (3 Abas Admin) -->
+        <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-coffee-100 shadow-bottom-bar bottom-nav-safe no-print">
+          <div class="max-w-xl mx-auto grid grid-cols-3 h-16 px-2.5 gap-1.5 items-center">
+            <button type="button" onclick="state.adminTab='orders'; render(); window.scrollTo({top:0, behavior:'smooth'});"
+              class="h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition ${tab === 'orders' ? 'bg-coffee-900 text-amber-300 font-extrabold shadow-xs' : 'text-coffee-500 hover:text-coffee-900 font-semibold'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+              <span class="text-[11px]">Pedidos & Fornada</span>
+            </button>
+
+            <button type="button" onclick="state.adminTab='clients'; render(); window.scrollTo({top:0, behavior:'smooth'});"
+              class="h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition ${tab === 'clients' ? 'bg-coffee-900 text-amber-300 font-extrabold shadow-xs' : 'text-coffee-500 hover:text-coffee-900 font-semibold'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+              <span class="text-[11px]">Clientes B2B</span>
+            </button>
+
+            <button type="button" onclick="state.adminTab='catalog'; render(); window.scrollTo({top:0, behavior:'smooth'});"
+              class="h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition ${tab === 'catalog' ? 'bg-coffee-900 text-amber-300 font-extrabold shadow-xs' : 'text-coffee-500 hover:text-coffee-900 font-semibold'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span class="text-[11px]">Catálogo & Config</span>
+            </button>
+          </div>
+        </nav>
+      `;
+    }
+
+    // ============================================================================
+    // RENDERIZADOR PRINCIPAL
+    // ============================================================================
+
+    function render() {
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+
+      if (!state.currentUser) {
+        appEl.innerHTML = renderAuthScreen();
+        return;
+      }
+
+      if (state.currentUser.role === 'admin') {
+        appEl.innerHTML = renderAdminView();
+      } else {
+        appEl.innerHTML = renderClientView();
+      }
+    }
+
+    // Inicialização segura ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      render();
+    });
+  </script>
+</body>
+</html>
